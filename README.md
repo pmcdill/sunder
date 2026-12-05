@@ -20,6 +20,6 @@ The site is set up for Vercel, with clean URLs and caching in `vercel.json`. The
 - Add project photos and Ky's portrait (see `CLAUDE.md`).
 - Send a test request through the contact form and confirm it lands in JobTread.
 - Self-host the licensed BD Plakatbau and Stymie fonts.
-- Connect the domain in Vercel, then add canonical URLs and a sitemap.
+- Point sundersunder.com at Vercel in Cloudflare (A @ → 216.198.79.1, CNAME www → the Vercel target, both DNS only).
 
 See `CLAUDE.md` for structure, brand rules and design details.
