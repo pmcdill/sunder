@@ -1,4 +1,4 @@
-/* Sunder site behaviour: sticky nav, nav underline, scroll reveals, parallax,
+/* Sunder site behaviour: sticky nav, nav underline, scroll reveals,
    background spiral, project galleries + lightbox, contact form.
    No dependencies. Every effect is skipped when the visitor prefers reduced motion. */
 (function () {
@@ -40,18 +40,6 @@
     var y = window.scrollY || doc.scrollTop || 0;
     if (nav) nav.classList.toggle('is-compact', y > 16);
     if (bg) bg.classList.toggle('is-on', trigger ? trigger.getBoundingClientRect().bottom < window.innerHeight : true);
-    if (!reduce) parallax();
-  }
-
-  /* ---------- Parallax on photo placeholders ---------- */
-  var pars = $$('.par');
-  function parallax() {
-    var h = window.innerHeight;
-    pars.forEach(function (el) {
-      var r = el.parentNode.getBoundingClientRect();
-      if (r.bottom < -200 || r.top > h + 200) return;
-      el.style.transform = 'translateY(' + ((r.top + r.height / 2 - h / 2) * -0.08).toFixed(1) + 'px)';
-    });
   }
 
   var ticking = false;

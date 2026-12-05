@@ -4,29 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact — Sunder Construction</title>
-<meta name="description" content="Request an estimate from Sunder Construction. Send a few details about your house and project.">
+<meta name="description" content="Request an estimate from Sunder Construction in Bend, Oregon. Send a few details about your house and project.">
 <meta name="theme-color" content="#ebddc9">
-<link rel="icon" href="assets/sunder-spiral.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sunder Construction">
+<meta property="og:title" content="Contact — Sunder Construction">
+<meta property="og:description" content="Request an estimate from Sunder Construction in Bend, Oregon. Send a few details about your house and project.">
+<meta property="og:image" content="/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&amp;family=Rokkitt:wght@400;700&amp;display=swap">
-<link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/site.css">
-<script src="js/site.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&amp;family=Rokkitt:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/site.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="site">
-<img class="bg-mark is-on" src="assets/sunder-spiral.svg" alt="" aria-hidden="true">
 <header class="nav">
 <div class="wrap nav-in">
-<a class="nav-logo" href="index.html" aria-label="Sunder home"><img src="assets/sunder-wordmark.svg" alt="Sunder" width="170" height="44"></a>
+<a class="nav-brand" href="/" aria-label="Sunder home"><img class="nav-mark" src="/assets/sunder-mark.png" alt="" width="37" height="35"><img class="nav-logo" src="/assets/sunder-wordmark.svg" alt="Sunder" width="202" height="35"></a>
+<div class="nav-right">
 <nav class="nav-links" aria-label="Main">
-<a href="index.html">About</a>
-<a href="projects.html">Projects</a>
-<a href="contact.html" aria-current="page">Contact</a>
+<a href="/">About</a>
+<a href="/projects">Projects</a>
+<a href="/contact" aria-current="page">Contact</a>
 <span class="nav-ul" aria-hidden="true"></span>
 </nav>
+<a class="nav-phone" href="tel:+10000000000">[Phone]</a>
+</div>
 </div>
 </header>
 
@@ -39,6 +51,7 @@
 <a href="tel:+10000000000">[Phone]</a>
 <a href="mailto:hello@example.com">[Email]</a>
 <span>Serving [service area]</span>
+<span>Licensed, bonded &amp; insured · License #[number]</span>
 </div>
 </div>
 <div class="contact-card">
@@ -84,12 +97,28 @@
 <label for="f-files">Files &amp; photos <span class="req">(optional)</span></label>
 <input id="f-files" name="account.files" type="file" multiple>
 </div>
-<div class="field-wide"><button class="btn btn-primary" type="submit" data-submit-button="true">Send</button></div>
+<div class="field-wide"><button class="btn btn-primary" type="submit" data-submit-button="true">Request my estimate</button></div>
 </form>
 <script async src="https://app.jobtread.com/web-form.js"></script>
 </div>
 </section>
+
+<section class="wrap next-steps" aria-labelledby="next-title">
+<p class="eyebrow" id="next-title">What happens next</p>
+<ol class="steps">
+<li class="step"><span class="step-num" aria-hidden="true">01</span><h2 class="h2">We reply</h2><p>Within [two business days], by phone or email.</p></li>
+<li class="step"><span class="step-num" aria-hidden="true">02</span><h2 class="h2">Walkthrough</h2><p>We visit the house, listen to what you want and take measurements.</p></li>
+<li class="step"><span class="step-num" aria-hidden="true">03</span><h2 class="h2">Written estimate</h2><p>A clear scope and price, in writing, before any work starts.</p></li>
+</ol>
+</section>
 </main>
+<footer class="footer dark">
+<div class="wrap">
+<img src="/assets/sunder-construction-llc.svg" alt="Sunder Construction LLC" width="348" height="20">
+<span>[Phone] · [Email] · [Service area]</span>
+<span>Licensed, bonded &amp; insured · License #[number] · © 2026</span>
+</div>
+</footer>
 </div>
 </body>
 </html>
