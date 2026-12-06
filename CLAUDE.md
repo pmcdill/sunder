@@ -32,7 +32,7 @@ The header, nav and footer markup is repeated in each HTML file. If you change o
 - Type: display headings are **BD Plakatbau**, always uppercase. Body copy and buttons are **Stymie**; buttons use semibold (600) with letter-spacing .08em. Both are licensed fonts that aren't loaded yet; the site falls back to Bowlby One and Rokkitt (400/600/700) from Google Fonts. To use the real fonts, self-host woff2 files with `@font-face` rules in `css/tokens.css`; the font stacks already list them first. Include a semibold or medium Stymie for the buttons.
 - Heading sizes: page titles 64px (44px on phones), section and project titles 40px, step titles 28px, "Meet Ky" 26px.
 - Two-colour headlines: first word orange-dark (`.accent`), the rest ink.
-- Buttons: large is 48px tall with 15px text; the nav button (`.btn-md`) is 40px with 14px text and shrinks to 36px/13px when the nav compacts.
+- Buttons: large is 48px tall with 15px text.
 
 ## Accessibility rules (WCAG 2.1 AA)
 
@@ -44,7 +44,7 @@ The header, nav and footer markup is repeated in each HTML file. If you change o
 
 ## Design details to preserve
 
-- **Nav**: the spiral mark and wordmark sit side by side at 35px, shrinking together to 26px after 16px of scroll. The nav is 82% tan with blur. On phones a tap-to-call number appears and the estimate button hides. Contact has no nav button.
+- **Nav**: the spiral mark and wordmark sit side by side at 35px, shrinking together to 26px after 16px of scroll. The nav is 82% tan with blur. On phones a tap-to-call number appears. There's no estimate button in the nav; it was removed as redundant with the Contact link.
 - **Animated hero spiral** (About and Projects): an inline SVG that masks the static artwork with a stroked centerline path. The `.sp-*` CSS animations draw it from the center outward, pop in the five dots, then a fill rect completes the edges. It's inline on purpose: an animated SVG loaded via `<img>` only plays once per page, because browsers share one animation clock per image URL.
 - **Fixed background spiral** (`.bg-mark`): 7% opacity behind content. On About and Projects it fades in once the first green section (`data-after=".slant"`) has scrolled past. Contact has none.
 - **Green sections** (`.slant`, the name is historical): flat, full width. The angled and scroll-driven angle treatments were tried and removed.
