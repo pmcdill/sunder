@@ -54,8 +54,8 @@ The header, nav and footer markup is repeated in each HTML file. If you change o
 
 ## Content still to fill in before launch
 
-Placeholders are in square brackets: phone, email, service area, license number (if Sunder is licensed in Oregon, the CCB requires it on advertising, websites included, so write it as "CCB #"), founding year, state, Ky's quote and portrait, project names, neighborhoods, timelines and descriptions, the client testimonial, and photos.
+Phone (541-647-0077) and license number (245070) are filled in. Placeholders still in square brackets: email, service area, founding year, state, Ky's quote and portrait, project names, neighborhoods, timelines and descriptions, the client testimonial, and photos.
 
 - **Photos**: in `projects.html`, replace each placeholder `.gallery-slide` with `<div class="gallery-slide"><img src="..." alt="..." data-full="large.jpg"></div>`. Dots and the lightbox pick them up automatically. Export photos as WebP or JPEG at about 1600px wide (2400px for the `data-full` versions). For Ky's portrait, put an `<img>` inside the `.owner-photo` box with `width:100%;height:100%;object-fit:cover`.
 - **Contact form**: a restyled JobTread web form. Submissions go into Sunder's JobTread account as leads. JobTread's `web-form.js` (loaded at the end of the form) finds the form by `data-jobtread-web-form` and handles submission and the thank-you message (`data-success-message`). Never change the form's `data-*` attributes, the submit button's `data-submit-button`, any field `name`, or the Project type option text: they map to JobTread fields. `site.js` only swaps the browser's validation bubbles for inline messages. If fields change in JobTread, re-copy the embed code and carry the new names and keys over. Send one real test submission after each deploy that touches the form.
-- **Phone links**: the `tel:` and `mailto:` links on every page use dummy values.
+- **Email link**: the `mailto:` link on Contact uses a dummy address.

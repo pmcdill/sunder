@@ -1,0 +1,48 @@
+{
+  "intro": "Your vision, come to life.",
+  "featured": {
+    "title": "[Featured project]",
+    "description": "[Three sentences on the biggest or proudest job: what the house needed, what we built, and the detail the owners notice every day.]",
+    "photos": []
+  },
+  "testimonial": {
+    "show": true,
+    "quote": "[A short quote from the homeowners about working with Sunder: the communication, the craft, how it felt to live with the result.]",
+    "name": "[Client name]",
+    "detail": "[Project, neighborhood]"
+  },
+  "projects": [
+    {
+      "category": "Kitchen",
+      "title": "[Remodel 1]",
+      "neighborhood": "[Neighborhood]",
+      "timeline": "[Timeline]",
+      "description": "[Brief description.]",
+      "photos": []
+    },
+    {
+      "category": "Carpentry",
+      "title": "[Remodel 2]",
+      "neighborhood": "[Neighborhood]",
+      "timeline": "[Timeline]",
+      "description": "[Brief description.]",
+      "photos": []
+    },
+    {
+      "category": "Bath",
+      "title": "[Remodel 3]",
+      "neighborhood": "[Neighborhood]",
+      "timeline": "[Timeline]",
+      "description": "[Brief description.]",
+      "photos": []
+    },
+    {
+      "category": "Whole home",
+      "title": "[Remodel 4]",
+      "neighborhood": "[Neighborhood]",
+      "timeline": "[Timeline]",
+      "description": "[Two sentences on scope and timeline.]",
+      "photos": []
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+# Decap CMS: Ky edits "About Sunder" and the Projects page at https://sundersunder.com/admin
+# He signs in with GitHub (needs Write access to pmcdill/sunder). Saving commits to main,
+# and Vercel rebuilds the site (scripts/build.mjs renders content/*.json into the pages).
+backend:
+  name: github
+  repo: pmcdill/sunder
+  branch: main
+  base_url: https://pmcdill-site-auth.vercel.app   # shared GitHub sign-in helper
+  auth_endpoint: auth
+  commit_messages:
+    update: "Update {{slug}} (via site editor)"
+    uploadMedia: "Upload {{path}} (via site editor)"
+    deleteMedia: "Delete {{path}} (via site editor)"
+
+site_url: https://sundersunder.com
+display_url: https://sundersunder.com
+logo_url: /assets/apple-touch-icon.png
+locale: en
+
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+collections:
+  - name: pages
+    label: Pages
+    editor:
+      preview: false
+    files:
+      - name: about
+        label: About Sunder (homepage)
+        file: content/about.json
+        description: The "Meet Ky" section on the homepage.
+        fields:
+          - { name: eyebrow, label: Small label above the heading, widget: string, default: About Sunder }
+          - { name: heading, label: Heading, widget: string, default: Meet Ky }
+          - { name: quote, label: Quote, widget: text, required: false, hint: "One or two sentences in Ky's own words. Quotation marks are added automatically." }
+          - { name: bio, label: About text, widget: text, hint: "Leave a blank line between paragraphs." }
+          - { name: portrait, label: Portrait photo, widget: image, required: false, hint: "A square-ish photo works best, at least 1200px wide." }
+          - { name: portrait_alt, label: Portrait description, widget: string, required: false, hint: "Describes the photo for screen readers, e.g. 'Ky in his shop'." }
+
+      - name: projects
+        label: Projects page
+        file: content/projects.json
+        fields:
+          - { name: intro, label: Intro line under "The work.", widget: string }
+          - name: featured
+            label: Featured project
+            widget: object
+            collapsed: false
+            fields:
+              - { name: title, label: Project name, widget: string }
+              - { name: description, label: Description, widget: text, hint: "Two or three sentences. Leave a blank line between paragraphs." }
+              - name: photos
+                label: Photos
+                label_singular: photo
+                widget: list
+                required: false
+                summary: "{{fields.alt}}"
+                hint: "Wide photos work best here. The first photo shows first. Drag to reorder."
+                fields:
+                  - { name: image, label: Photo, widget: image }
+                  - { name: alt, label: Photo description, widget: string, required: false, hint: "e.g. 'Walnut kitchen island with brass pendants'" }
+          - name: testimonial
+            label: Client quote
+            widget: object
+            fields:
+              - { name: show, label: Show the client quote, widget: boolean, default: true }
+              - { name: quote, label: Quote, widget: text, required: false, hint: "Quotation marks are added automatically." }
+              - { name: name, label: Client name, widget: string, required: false }
+              - { name: detail, label: Project and neighborhood, widget: string, required: false, hint: "e.g. 'Kitchen remodel, NW Bend'" }
+          - name: projects
+            label: Projects
+            label_singular: project
+            widget: list
+            summary: "{{fields.title}} · {{fields.category}}"
+            hint: "Add, remove or drag to reorder. Projects alternate photo left and right automatically."
+            fields:
+              - { name: title, label: Project name, widget: string }
+              - { name: category, label: Type, widget: string, hint: "e.g. Kitchen, Bath, Carpentry, Whole home" }
+              - { name: neighborhood, label: Neighborhood, widget: string, required: false }
+              - { name: timeline, label: Timeline, widget: string, required: false, hint: "e.g. 10 weeks" }
+              - { name: description, label: Description, widget: text, hint: "Two sentences or so. Leave a blank line between paragraphs." }
+              - name: photos
+                label: Photos
+                label_singular: photo
+                widget: list
+                required: false
+                summary: "{{fields.alt}}"
+                hint: "Landscape photos (3:2) fit best. The first photo shows first. Drag to reorder."
+                fields:
+                  - { name: image, label: Photo, widget: image }
+                  - { name: alt, label: Photo description, widget: string, required: false }
