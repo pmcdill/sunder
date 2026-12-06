@@ -48,6 +48,7 @@ collections:
             widget: object
             collapsed: false
             fields:
+              - { name: show, label: Show the featured project, widget: boolean, default: true, hint: "Turn off to hide the featured project. The client quote below has its own switch." }
               - { name: title, label: Project name, widget: string }
               - { name: description, label: Description, widget: text, hint: "Two or three sentences. Leave a blank line between paragraphs." }
               - name: photos

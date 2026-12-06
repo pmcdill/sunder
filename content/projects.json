@@ -1,6 +1,7 @@
 {
   "intro": "Your vision, come to life.",
   "featured": {
+    "show": true,
     "title": "[Featured project]",
     "description": "[Three sentences on the biggest or proudest job: what the house needed, what we built, and the detail the owners notice every day.]",
     "photos": []

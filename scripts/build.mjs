@@ -66,18 +66,27 @@ ${quote ? `<p class="owner-quote">${esc(quote)}</p>\n` : ''}${paras(a.bio)}
 
   const f = p.featured || {};
   const t = p.testimonial || {};
+  const showFeatured = f.show !== false;
   const showQuote = t.show !== false && t.quote;
   const caption = [t.name ? `<strong>${esc(t.name)}</strong>` : '', esc(t.detail || '')].filter(Boolean).join(' · ');
-  const featured = `<p class="eyebrow">Featured project</p>
+  const quote = showQuote ? `<figure class="quote">
+<blockquote><p>${esc(String(t.quote).trim().replace(/^["“]+|["”]+$/g, ''))}</p></blockquote>
+${caption ? `<figcaption>${caption}</figcaption>` : ''}
+</figure>` : '';
+  const project = showFeatured ? `<p class="eyebrow">Featured project</p>
 ${gallery(f.title || 'Featured project', f.photos, true)}
 <div class="featured-meta">
 <h2 class="h2" id="featured-title">${esc(f.title)}</h2>
 ${paras(f.description) || '<p></p>'}
-</div>${showQuote ? `
-<figure class="quote">
-<blockquote><p>${esc(String(t.quote).trim().replace(/^["“]+|["”]+$/g, ''))}</p></blockquote>
-${caption ? `<figcaption>${caption}</figcaption>` : ''}
-</figure>` : ''}`;
+</div>` : '';
+  // Green section: the featured project and/or the client quote; left out entirely when both are off
+  const featured = showFeatured || showQuote
+    ? `<section class="slant featured${showFeatured ? '' : ' quote-only'}" ${showFeatured ? 'aria-labelledby="featured-title"' : 'aria-label="What clients say"'}>
+<div class="wrap">
+${[project, quote].filter(Boolean).join('\n')}
+</div>
+</section>`
+    : '';
   html = replaceBlock(html, 'featured', featured, 'projects.html');
 
   const items = (p.projects || []).map((x) => {

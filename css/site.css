@@ -160,6 +160,7 @@ a:hover { color: var(--orange-dark); }
 .quote blockquote { margin: 0; }
 .quote blockquote p { margin: 0; font-size: 28px; line-height: 40px; }
 .quote figcaption { font-size: 16px; line-height: 24px; }
+.quote-only .quote { margin-top: 0; }
 @media (max-width: 760px) { .quote::before, .quote::after { font-size: 150px; } .quote::before { top: -8px; left: -12px; } .quote::after { bottom: -96px; right: -12px; } .quote blockquote p { font-size: 22px; line-height: 32px; } }
 
 /* ---------- Gallery (carousel) ---------- */
