@@ -63,7 +63,7 @@ The header, nav and footer markup is repeated in each HTML file. If you change o
 
 ## Content still to fill in before launch
 
-Phone (541-647-0077), email (build@sundersunder.com) and license number (245070) are filled in. Placeholders still in square brackets: service area, founding year, state, Ky's quote and portrait, project names, neighborhoods, timelines and descriptions, the client testimonial, and photos.
+Phone (541-647-0077), email (build@sundersunder.com) and license number (245070) are filled in. Service area is "Central Oregon". Placeholders still in square brackets: founding year, state, Ky's quote and portrait, project names, neighborhoods, timelines and descriptions, the client testimonial, and photos.
 
 - **Ky's section, projects, testimonial and photos**: all filled in through `/admin` (see "Site editor"), not by hand in the HTML. A project with no photos shows five striped placeholders. Galleries, dots and the lightbox pick up uploaded photos automatically. Ask for photos exported as WebP or JPEG at about 1600px wide.
 - **Contact form**: a restyled JobTread web form. Submissions go into Sunder's JobTread account as leads. JobTread's `web-form.js` (loaded at the end of the form) finds the form by `data-jobtread-web-form` and handles submission and the thank-you message (`data-success-message`). Never change the form's `data-*` attributes, the submit button's `data-submit-button`, any field `name`, or the Project type option text: they map to JobTread fields. `site.js` only swaps the browser's validation bubbles for inline messages. If fields change in JobTread, re-copy the embed code and carry the new names and keys over. Send one real test submission after each deploy that touches the form.
