@@ -65,7 +65,7 @@ collections:
             label: Client quote
             widget: object
             fields:
-              - { name: show, label: Show the client quote, widget: boolean, default: true }
+              - { name: show, label: Show the client quote, widget: boolean, default: true, hint: "Turn off to hide the client quote." }
               - { name: quote, label: Quote, widget: text, required: false, hint: "Quotation marks are added automatically." }
               - { name: name, label: Client name, widget: string, required: false }
               - { name: detail, label: Project and neighborhood, widget: string, required: false, hint: "e.g. 'Kitchen remodel, NW Bend'" }
