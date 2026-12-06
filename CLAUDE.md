@@ -6,8 +6,16 @@ Built from "version G" of the Sunder design canvas in Claude. Keep changes faith
 
 ## Stack
 
-- Plain static HTML, CSS and JavaScript. No build step, no framework, no dependencies.
-- Hosted on Vercel. `vercel.json` turns on clean URLs (`/projects` serves `projects.html`), sets cache headers and adds basic security headers.
+- Plain static HTML, CSS and JavaScript. No framework, no dependencies. One small build step (below) fills in the editable content.
+- Hosted on Vercel. `vercel.json` runs the build, turns on clean URLs (`/projects` serves `projects.html`), sets cache headers and adds basic security headers.
+
+## Site editor (Ky's admin)
+
+- Ky edits "About Sunder" and the whole Projects page at `sundersunder.com/admin` (Decap CMS, loaded from unpkg in `admin/index.html`, configured in `admin/config.yml`). He signs in with GitHub; his account needs Write access to `pmcdill/sunder`.
+- Each save is a commit to `main` that changes `content/about.json` or `content/projects.json` (photos go to `assets/uploads/`). Vercel then runs `node scripts/build.mjs`, which writes that content into `index.html` and `projects.html` between `<!-- cms:NAME:start -->` / `<!-- cms:NAME:end -->` markers (`about` in index.html; `intro`, `featured`, `projects` in projects.html).
+- Edit the markup inside those markers in `scripts/build.mjs`, not in the HTML: the build overwrites it. Don't remove or rename the markers (the build fails loudly if one is missing). Everything outside them is edited in the HTML as usual. Run `node scripts/build.mjs` locally to preview content changes.
+- Adding an editable field means changing three places: the JSON in `content/`, the field list in `admin/config.yml`, and the rendering in `scripts/build.mjs`.
+- GitHub sign-in goes through Paul's shared helper at `https://pmcdill-site-auth.vercel.app` (a separate Vercel project, `pmcdill-site-auth`, shared by all his client sites). Its `ALLOWED_ORIGINS` env var must include `https://sundersunder.com`. If the domain changes, update that variable and `base_url` in `admin/config.yml`.
 - All links and asset paths are root-relative (`/css/site.css`, `/projects`), so preview with a server that supports clean URLs: `npx serve .`, or `vercel dev`. A plain `python3 -m http.server` won't resolve `/projects`.
 
 ## Files
@@ -56,6 +64,6 @@ The header, nav and footer markup is repeated in each HTML file. If you change o
 
 Phone (541-647-0077) and license number (245070) are filled in. Placeholders still in square brackets: email, service area, founding year, state, Ky's quote and portrait, project names, neighborhoods, timelines and descriptions, the client testimonial, and photos.
 
-- **Photos**: in `projects.html`, replace each placeholder `.gallery-slide` with `<div class="gallery-slide"><img src="..." alt="..." data-full="large.jpg"></div>`. Dots and the lightbox pick them up automatically. Export photos as WebP or JPEG at about 1600px wide (2400px for the `data-full` versions). For Ky's portrait, put an `<img>` inside the `.owner-photo` box with `width:100%;height:100%;object-fit:cover`.
+- **Ky's section, projects, testimonial and photos**: all filled in through `/admin` (see "Site editor"), not by hand in the HTML. A project with no photos shows five striped placeholders. Galleries, dots and the lightbox pick up uploaded photos automatically. Ask for photos exported as WebP or JPEG at about 1600px wide.
 - **Contact form**: a restyled JobTread web form. Submissions go into Sunder's JobTread account as leads. JobTread's `web-form.js` (loaded at the end of the form) finds the form by `data-jobtread-web-form` and handles submission and the thank-you message (`data-success-message`). Never change the form's `data-*` attributes, the submit button's `data-submit-button`, any field `name`, or the Project type option text: they map to JobTread fields. `site.js` only swaps the browser's validation bubbles for inline messages. If fields change in JobTread, re-copy the embed code and carry the new names and keys over. Send one real test submission after each deploy that touches the form.
 - **Email link**: the `mailto:` link on Contact uses a dummy address.
