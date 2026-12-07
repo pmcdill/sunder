@@ -14,7 +14,7 @@ a:hover { color: var(--orange-dark); }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 .site { position: relative; overflow-x: clip; min-height: 100vh; }
-.site > *:not(.bg-mark) { position: relative; }
+.site > *:not(.bg-mark), main > section { position: relative; } /* as in the design: sections stack in order, so later ones (the green featured section) sit in front of the hero spiral */
 .wrap { max-width: 1360px; margin: 0 auto; padding-left: 40px; padding-right: 40px; }
 @media (max-width: 560px) { .wrap { padding-left: 24px; padding-right: 24px; } }
 
