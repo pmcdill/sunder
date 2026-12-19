@@ -1,0 +1,30 @@
+{
+  "hero": {
+    "eyebrow": "General contracting · Remodel · Finish carpentry",
+    "second_line": "Contracting.",
+    "intro": "Kitchens, baths and finish carpentry, built by the same small crew from walkthrough to final trim.",
+    "primary_button": "Request an estimate",
+    "secondary_button": "See the work"
+  },
+  "services": {
+    "eyebrow": "What we do",
+    "items": [
+      {
+        "title": "General contracting",
+        "text": "Whole-home projects managed start to finish — permits, trades and schedule under one contract."
+      },
+      {
+        "title": "Remodel",
+        "text": "Kitchens, baths and living spaces rebuilt around how you actually use them."
+      },
+      {
+        "title": "Custom carpentry",
+        "text": "Trim, built-ins, cabinetry and stairs, fitted by hand and finished to last."
+      }
+    ]
+  },
+  "cta": {
+    "eyebrow": "Ready when you are",
+    "link": "Let’s talk"
+  }
+}

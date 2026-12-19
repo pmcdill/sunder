@@ -1,4 +1,4 @@
-# Decap CMS: Ky edits "About Sunder" and the Projects page at https://sundersunder.com/admin
+# Decap CMS: Ky edits the homepage, Projects page, Contact page and business details at https://sundersunder.com/admin
 # He signs in with GitHub (needs Write access to pmcdill/sunder). Saving commits to main,
 # and Vercel rebuilds the site (scripts/build.mjs renders content/*.json into the pages).
 backend:
@@ -26,8 +26,46 @@ collections:
     editor:
       preview: false
     files:
+      - name: home
+        label: "Homepage: top and What we do"
+        file: content/home.json
+        description: The top of the homepage, the "What we do" list and the green "Let's talk" box at the bottom.
+        fields:
+          - name: hero
+            label: Top of the page
+            widget: object
+            collapsed: false
+            fields:
+              - { name: eyebrow, label: Small line above the headline, widget: string, hint: "e.g. General contracting · Remodel · Finish carpentry" }
+              - { name: second_line, label: Headline under the Sunder logo, widget: string, hint: "e.g. Contracting." }
+              - { name: intro, label: Intro sentence, widget: text, hint: "One or two sentences. The line under it (licensed, service area) comes from Business details." }
+              - { name: primary_button, label: Orange button text, widget: string, default: Request an estimate, hint: "Goes to the Contact page." }
+              - { name: secondary_button, label: Outline button text, widget: string, default: See the work, hint: "Goes to the Projects page." }
+          - name: services
+            label: What we do
+            widget: object
+            collapsed: false
+            fields:
+              - { name: eyebrow, label: Small label above the list, widget: string, default: What we do }
+              - name: items
+                label: Services
+                label_singular: service
+                widget: list
+                min: 1
+                summary: "{{fields.title}}"
+                hint: "Add, remove or drag to reorder."
+                fields:
+                  - { name: title, label: Service, widget: string }
+                  - { name: text, label: Description, widget: text, hint: "One sentence." }
+          - name: cta
+            label: Green box at the bottom
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small label, widget: string, required: false, default: Ready when you are }
+              - { name: link, label: Link text, widget: string, default: "Let’s talk", hint: "Goes to the Contact page. The arrow is added automatically." }
+
       - name: about
-        label: About Sunder (homepage)
+        label: "Homepage: About Sunder (Meet Ky)"
         file: content/about.json
         description: The "Meet Ky" section on the homepage.
         fields:
@@ -42,7 +80,8 @@ collections:
         label: Projects page
         file: content/projects.json
         fields:
-          - { name: intro, label: Intro line under "The work.", widget: string }
+          - { name: title, label: Page title, widget: string, default: The work., hint: "The first word shows in orange." }
+          - { name: intro, label: Intro line under the title, widget: string }
           - name: featured
             label: Featured project
             widget: object
@@ -91,3 +130,39 @@ collections:
                 fields:
                   - { name: image, label: Photo, widget: image }
                   - { name: alt, label: Photo description, widget: string, required: false }
+          - { name: cta, label: Link text in the green box at the bottom, widget: string, default: Start yours, hint: "Goes to the Contact page. The arrow is added automatically." }
+
+      - name: contact
+        label: Contact page
+        file: content/contact.json
+        description: Everything on the Contact page except the form itself (its fields connect to JobTread). Phone, email and license come from Business details.
+        fields:
+          - { name: title, label: Page title, widget: string, default: "Let’s talk.", hint: "The first word shows in orange." }
+          - { name: intro, label: Intro sentence, widget: text }
+          - { name: steps_eyebrow, label: Small label above the steps, widget: string, default: What happens next }
+          - name: steps
+            label: Steps
+            label_singular: step
+            widget: list
+            min: 1
+            summary: "{{fields.title}}"
+            hint: "Numbered automatically, in this order. Drag to reorder."
+            fields:
+              - { name: title, label: Step, widget: string }
+              - { name: text, label: Description, widget: text, hint: "One sentence." }
+
+  - name: settings
+    label: Business details
+    editor:
+      preview: false
+    files:
+      - name: business
+        label: Phone, email, service area and license
+        file: content/business.json
+        description: Used everywhere these appear on the site - the top bar on phones, every page footer, the Contact page and the homepage.
+        fields:
+          - { name: phone, label: Phone number, widget: string, hint: "As it should appear, e.g. 541-647-0077. Tapping it on a phone calls it." }
+          - { name: email, label: Email address, widget: string, pattern: ['^[^@\s]+@[^@\s]+\.[^@\s]+$', "Enter an email address, like name@example.com"] }
+          - { name: service_area, label: Service area, widget: string, hint: "Shown as 'Serving …', e.g. Central Oregon" }
+          - { name: credentials, label: Licensed line, widget: string, default: "Licensed, bonded & insured" }
+          - { name: license, label: License number, widget: string, hint: "Just the number, e.g. 245070. Shown as 'License #245070'." }

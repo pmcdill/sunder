@@ -1,0 +1,19 @@
+{
+  "title": "Let’s talk.",
+  "intro": "Send a few details about the house and the project. We reply within [two business days] to set up a walkthrough.",
+  "steps_eyebrow": "What happens next",
+  "steps": [
+    {
+      "title": "We reply",
+      "text": "Within [two business days], by phone or email."
+    },
+    {
+      "title": "Walkthrough",
+      "text": "We visit the house, listen to what you want and take measurements."
+    },
+    {
+      "title": "Written estimate",
+      "text": "A clear scope and price, in writing, before any work starts."
+    }
+  ]
+}
