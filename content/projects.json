@@ -5,7 +5,14 @@
     "show": true,
     "title": "General Gallery",
     "description": "These photos are an assortment from different projects. ",
-    "photos": []
+    "photos": [
+      {
+        "image": "/assets/uploads/20241004_114314.jpg"
+      },
+      {
+        "image": "/assets/uploads/20240719_090700.jpg"
+      }
+    ]
   },
   "testimonial": {
     "show": false,
