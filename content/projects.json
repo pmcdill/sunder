@@ -13,39 +13,6 @@
     "name": "[Client name]",
     "detail": "[Project, neighborhood]"
   },
-  "projects": [
-    {
-      "category": "Kitchen",
-      "title": "[Remodel 1]",
-      "neighborhood": "[Neighborhood]",
-      "timeline": "[Timeline]",
-      "description": "[Brief description.]",
-      "photos": []
-    },
-    {
-      "category": "Carpentry",
-      "title": "[Remodel 2]",
-      "neighborhood": "[Neighborhood]",
-      "timeline": "[Timeline]",
-      "description": "[Brief description.]",
-      "photos": []
-    },
-    {
-      "category": "Bath",
-      "title": "[Remodel 3]",
-      "neighborhood": "[Neighborhood]",
-      "timeline": "[Timeline]",
-      "description": "[Brief description.]",
-      "photos": []
-    },
-    {
-      "category": "Whole home",
-      "title": "[Remodel 4]",
-      "neighborhood": "[Neighborhood]",
-      "timeline": "[Timeline]",
-      "description": "[Two sentences on scope and timeline.]",
-      "photos": []
-    }
-  ],
+  "projects": [],
   "cta": "Start yours"
 }
