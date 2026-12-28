@@ -7,10 +7,24 @@
     "description": "This section of the website is currently and ironically under construction. Stay tuned, and giggle at the funny cropping of images, if you'd like. ",
     "photos": [
       {
-        "image": "/assets/uploads/20241004_114314.jpg"
+        "image": "/assets/uploads/20241004_114314.jpg",
+        "alt": "Nickel Gap paneling"
       },
       {
-        "image": "/assets/uploads/20240719_090700.jpg"
+        "image": "/assets/uploads/20240719_090700.jpg",
+        "alt": "Stain grade window trim install with a beautiful view"
+      },
+      {
+        "image": "/assets/uploads/20260608_162652.jpg",
+        "alt": "Simple kitchen"
+      },
+      {
+        "image": "/assets/uploads/20230629_203154.jpg",
+        "alt": "Low light bathroom"
+      },
+      {
+        "image": "/assets/uploads/20230629_203013.jpg",
+        "alt": "Custom shower"
       }
     ]
   },
