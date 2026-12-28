@@ -4,11 +4,11 @@
   "featured": {
     "show": true,
     "title": "General Gallery",
-    "description": "[Three sentences on the biggest or proudest job: what the house needed, what we built, and the detail the owners notice every day.]",
+    "description": "These photos are an assortment from different projects. ",
     "photos": []
   },
   "testimonial": {
-    "show": true,
+    "show": false,
     "quote": "[A short quote from the homeowners about working with Sunder: the communication, the craft, how it felt to live with the result.]",
     "name": "[Client name]",
     "detail": "[Project, neighborhood]"
