@@ -173,6 +173,7 @@ a:hover { color: var(--orange-dark); }
 .grid-open img { display: block; width: 100%; height: auto; transition: transform .3s ease; }
 .grid-open:hover img { transform: scale(1.02); }
 .grid-open:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.grid-caption { margin: 8px 2px 0; font-size: 15px; line-height: 21px; color: var(--ink); } /* ink: passes on tan-dark */
 html:not(.no-js) .photo-grid:not(.is-all) .grid-item[data-extra] { display: none; }
 .grid-more { align-self: center; }
 @media (max-width: 640px) { .photo-grid { columns: 2; column-gap: 10px; } .grid-item { margin-bottom: 10px; } .photo-gallery .wrap { padding-top: 64px; padding-bottom: 64px; } }

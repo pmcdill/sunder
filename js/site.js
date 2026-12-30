@@ -126,7 +126,9 @@
   function renderLightbox() {
     var g = lbState.gallery, slides = itemsOf(g), n = slides.length, k = lbState.index;
     $('.lb-title', lb).textContent = g.dataset.title || 'Project';
-    $('.lb-counter', lb).textContent = 'Photo ' + (k + 1) + ' of ' + n;
+    // Gallery photos can carry a description (data-caption): shown beside the count
+    var caption = slides[k] && slides[k].getAttribute('data-caption');
+    $('.lb-counter', lb).textContent = 'Photo ' + (k + 1) + ' of ' + n + (caption ? ' · ' + caption : '');
     var photo = $('.lb-photo', lb);
     var slide = slides[k];
     var img = $('img', slide);

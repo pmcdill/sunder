@@ -151,7 +151,15 @@ collections:
             fields:
               - { name: show, label: Show the image gallery, widget: boolean, default: true, hint: "Turn off to hide the gallery. Your photos stay saved here." }
               - { name: eyebrow, label: Small label above the photos, widget: string, required: false, default: Gallery, hint: "Also the title in the full-size viewer." }
-              - { name: photos, label: Photos, widget: image, multiple: true, required: false, hint: "Pick or drop in as many photos as you like at once. Drag to reorder. The first 12 show right away; the rest behind a Show all button." }
+              - name: photos
+                label: Photos
+                widget: image
+                multiple: true
+                required: false
+                hint: "Pick or drop in as many photos as you like at once, then add a description to any of them. Drag to reorder. The first 12 show right away; the rest behind a Show all button."
+                fields:
+                  - src
+                  - { name: description, property: caption, label: Description, hint: "Optional. Shown under the photo and in the full-size viewer, e.g. 'Walnut built-ins, NW Bend'." }
           - { name: cta, label: Link text in the green box at the bottom, widget: string, default: Start yours, hint: "Goes to the Contact page. The arrow is added automatically." }
 
       - name: contact
