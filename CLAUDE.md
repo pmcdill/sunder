@@ -63,6 +63,7 @@ The header, nav and footer markup is repeated in each HTML file. If you change o
 - **Fixed background spiral** (`.bg-mark`): 7% opacity behind content. On About and Projects it fades in once the first green section has scrolled past (`data-after`; on Projects it falls back to the green CTA if the featured section is switched off). Contact has none.
 - **Green sections** (`.slant`, the name is historical): flat, full width. The angled and scroll-driven angle treatments were tried and removed.
 - **Testimonial** (Projects, under the featured project): centred quote on the green with large, soft Georgia quotation marks behind it, opening top-left and closing bottom-right.
+- **Project photos are never cropped**: galleries and the full-size viewer show each photo at its own shape (tall ones capped at the screen height). Only the striped placeholders use the fixed 3:2 / 21:9 frames. Ky asked for this after uploads were cut off.
 - **Motion kept deliberately light**: headline rise-in, section fade-ins, the spiral reveal, the nav underline and button press. Photo drift (parallax) was removed for a calmer page; don't add it back.
 - The `.site` root uses `overflow-x: clip` (not `hidden`), which keeps `position: sticky` working.
 
