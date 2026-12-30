@@ -122,8 +122,7 @@ const facebookShort = facebook.replace(/^https?:\/\/(www\.|m\.)?/i, '').replace(
 const licenseLine = [esc(creds), license ? `License #${esc(license)}` : ''].filter(Boolean).join(' · ');
 
 const shared = {
-  navphone: phone ? `<a class="nav-phone" href="tel:${esc(tel)}">${esc(phone)}</a>` : '',
-  footer: `<span>${[esc(phone), email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : '', facebook ? `<a href="${esc(facebook)}" rel="noopener">Facebook</a>` : '', serving].filter(Boolean).join(' · ')}</span>
+  footer: `<span>${[phone ? `<a href="tel:${esc(tel)}">${esc(phone)}</a>` : '', email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : '', facebook ? `<a href="${esc(facebook)}" rel="noopener">Facebook</a>` : '', serving].filter(Boolean).join(' · ')}</span>
 <span>${[licenseLine, `© ${new Date().getFullYear()}`].filter(Boolean).join(' · ')}</span>`,
 };
 

@@ -190,6 +190,22 @@
   }
   $$('.gallery').forEach(setupGallery);
 
+  /* ---------- Phone menu: the Menu button opens the links as a drop-down panel ---------- */
+  var toggle = $('.nav-toggle');
+  if (nav && toggle) {
+    var setMenu = function (open, returnFocus) {
+      nav.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      $('.nav-toggle-label', toggle).textContent = open ? 'Close' : 'Menu';
+      if (!open && returnFocus) toggle.focus();
+    };
+    toggle.addEventListener('click', function () { setMenu(!nav.classList.contains('is-open')); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('is-open')) setMenu(false, true); });
+    document.addEventListener('click', function (e) { if (nav.classList.contains('is-open') && !nav.contains(e.target)) setMenu(false); });
+    $$('.nav-links a', nav).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 760 && nav.classList.contains('is-open')) setMenu(false); });
+  }
+
   /* ---------- Image gallery grid: tap a photo for the full-size viewer ---------- */
   $$('.photo-grid').forEach(function (grid) {
     $$('.grid-open', grid).forEach(function (btn, i) {

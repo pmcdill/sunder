@@ -57,7 +57,6 @@ a:hover { color: var(--orange-dark); }
 .nav.is-compact .nav-mark, .nav.is-compact .nav-logo { height: 26px; }
 .nav-brand:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 .nav-right { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
-.nav-phone { display: none; min-height: 44px; align-items: center; font-weight: 700; font-size: 16px; color: var(--ink); text-decoration: none; }
 .nav.is-compact .nav-right .btn { min-height: 36px; padding: 0 16px; font-size: 13px; }
 .nav-links { position: relative; display: flex; flex-wrap: wrap; gap: 32px; }
 .nav-links a { font-family: var(--font-display); font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); text-decoration: none; padding: 10px 0; }
@@ -66,12 +65,30 @@ a:hover { color: var(--orange-dark); }
 .nav-ul { position: absolute; bottom: 2px; left: 0; width: 0; height: 2px; background: var(--orange-dark); opacity: 0; pointer-events: none; transition: left .3s cubic-bezier(.2, .7, .2, 1), width .3s cubic-bezier(.2, .7, .2, 1), opacity .2s; }
 /* Without JS, underline the current page directly */
 .no-js .nav-links a[aria-current="page"] { border-bottom: 2px solid var(--orange-dark); }
-@media (max-width: 760px) { .nav-phone { display: inline-flex; } .nav-right { gap: 20px; } }
+/* Menu button: phones only (and only with JS; without it the links show as a row) */
+.nav-toggle { display: none; align-items: center; gap: 10px; min-height: 44px; min-width: 44px; padding: 0 4px 0 12px; border: 0; background: transparent; color: var(--ink); font-family: var(--font-display); font-size: 15px; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.nav-toggle:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.nav-toggle .bar { transition: transform .2s ease, opacity .2s ease; transform-box: fill-box; transform-origin: center; }
+.nav.is-open .bar-1 { transform: translateY(6px) rotate(45deg); }
+.nav.is-open .bar-2 { opacity: 0; }
+.nav.is-open .bar-3 { transform: translateY(-6px) rotate(-45deg); }
+@media (max-width: 760px) {
+  .nav-right { gap: 20px; }
+  html:not(.no-js) .nav-toggle { display: inline-flex; }
+  /* The links become a panel that drops down over the page from the nav */
+  html:not(.no-js) .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: 8px 24px 24px; background: var(--tan-light); box-shadow: 0 12px 24px rgba(46, 33, 25, .14); border-top: 1px solid rgba(46, 33, 25, .14); }
+  html:not(.no-js) .nav.is-open .nav-links { display: flex; }
+  html:not(.no-js) .nav-links a { padding: 14px 0; font-size: 24px; line-height: 1.2; border-bottom: 1px solid rgba(46, 33, 25, .14); }
+  html:not(.no-js) .nav-links a:last-of-type { border-bottom: 0; }
+  html:not(.no-js) .nav-links a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--orange-dark); text-decoration-thickness: 3px; text-underline-offset: 8px; }
+  html:not(.no-js) .nav-ul { display: none; }
+}
 @media (max-width: 560px) {
   .nav-in { gap: 12px; }
   .nav-mark, .nav-logo { height: 28px; }
   .nav-links { gap: 20px; }
   .nav-links a { font-size: 14px; }
+  html:not(.no-js) .nav-links a { font-size: 24px; }
   .nav-right .btn { display: none; }
 }
 
@@ -276,7 +293,7 @@ html:not(.no-js) .photo-grid:not(.is-all) .grid-item[data-extra] { display: none
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
   .line, .form-done h3::before { animation: none; }
-  .nav-ul, .btn, .nav-in, .nav-brand, .nav-mark, .nav-logo, .bg-mark { transition: none; }
+  .nav-ul, .btn, .nav-in, .nav-brand, .nav-mark, .nav-logo, .bg-mark, .nav-toggle .bar { transition: none; }
   .sp-path, .sp-dot, .sp-fill { animation: none; }
   .grid-open img { transition: none; }
   .grid-open:hover img { transform: none; }
