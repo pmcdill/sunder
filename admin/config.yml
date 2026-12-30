@@ -70,12 +70,6 @@ collections:
                 fields:
                   - { name: title, label: Service, widget: string }
                   - { name: text, label: Description, widget: text, hint: "One sentence." }
-          - name: cta
-            label: Green box at the bottom
-            widget: object
-            fields:
-              - { name: eyebrow, label: Small label, widget: string, required: false, default: Ready when you are }
-              - { name: link, label: Link text, widget: string, default: "Let’s talk", hint: "Goes to the Contact page. The arrow is added automatically." }
 
       - name: about
         label: "Homepage: About Sunder (Meet Ky)"
@@ -160,7 +154,6 @@ collections:
                 fields:
                   - src
                   - { name: description, property: caption, label: Description, hint: "Optional. Shown under the photo and in the full-size viewer, e.g. 'Walnut built-ins, NW Bend'." }
-          - { name: cta, label: Link text in the green box at the bottom, widget: string, default: Start yours, hint: "Goes to the Contact page. The arrow is added automatically." }
 
       - name: contact
         label: Contact page

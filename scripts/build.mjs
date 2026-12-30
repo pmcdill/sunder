@@ -79,8 +79,6 @@ const twoTone = (t) => {
   const m = str(t).match(/^(\S+)(?:\s+([\s\S]*))?$/);
   return m ? `<span class="accent">${esc(m[1])}</span>${m[2] ? ' ' + esc(m[2]) : ''}` : '';
 };
-// Link text for the big green links; the arrow is added here, so drop one if it was typed
-const linkText = (t) => esc(str(t).replace(/\s*(→|->)\s*$/, ''));
 
 function replaceBlock(html, name, inner, file) {
   const re = new RegExp(`(<!-- cms:${name}:start -->)[\\s\\S]*?(<!-- cms:${name}:end -->)`, 'g');
@@ -134,7 +132,6 @@ const shared = {
   const h = json('content/home.json');
   const hero = h.hero || {};
   const svc = h.services || {};
-  const cta = h.cta || {};
   const a = json('content/about.json');
 
   const photo = a.portrait
@@ -172,7 +169,6 @@ ${(svc.items || []).map((s) => `<div class="svc">
 <h2 class="h2">${esc(s.title)}</h2>
 <p>${esc(s.text)}</p>
 </div>`).join('\n')}`,
-    cta: `${str(cta.eyebrow) ? `<p class="eyebrow">${esc(cta.eyebrow)}</p>\n` : ''}<a class="big-link" href="/contact">${linkText(cta.link || 'Let’s talk')} →</a>`,
     about: `<section class="owner">
 <div class="wrap" data-reveal>
 ${photo}
@@ -247,7 +243,6 @@ ${list.map((x, i) => `<li class="grid-item"${i >= GALLERY_FIRST ? ' data-extra' 
 ${list.length > GALLERY_FIRST ? `<button type="button" class="btn btn-secondary grid-more" hidden>Show all ${list.length} photos</button>\n` : ''}</div>
 </section>`;
     })(),
-    cta: `<a class="big-link" href="/contact">${linkText(p.cta || 'Start yours')} →</a>`,
   });
 }
 

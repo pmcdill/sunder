@@ -28,9 +28,6 @@ a:hover { color: var(--orange-dark); }
 .page-title .accent { color: var(--orange-dark); }
 .lead { margin: 0; max-width: 560px; font-size: 24px; line-height: 34px; }
 .h2 { margin: 0; font-family: var(--font-display); font-weight: 400; line-height: 1; text-transform: uppercase; color: var(--ink); }
-.big-link { align-self: flex-start; font-family: var(--font-display); font-size: 40px; line-height: 1.05; letter-spacing: .01em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
-.big-link:hover { color: var(--ink); text-decoration: underline; text-decoration-thickness: 6px; text-underline-offset: 10px; }
-.big-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 
 /* ---------- Buttons ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 28px; border: 2px solid transparent; border-radius: var(--radius-md); font-family: var(--font-serif); font-weight: 600; font-size: 15px; line-height: 1; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color .15s, color .15s, border-color .15s, transform .12s ease, min-height .25s ease, padding .25s ease, font-size .25s ease; }
@@ -113,12 +110,10 @@ a:hover { color: var(--orange-dark); }
 .owner-text p { margin: 0; }
 @media (max-width: 760px) { .owner .wrap { padding-top: 64px; padding-bottom: 64px; gap: 40px; } .owner-quote { font-size: 28px; line-height: 38px; } }
 
-/* ---------- CTA + footer ---------- */
-.cta .wrap { display: flex; flex-direction: column; justify-content: center; gap: 16px; min-height: 272px; padding-top: 96px; padding-bottom: 96px; }
+/* ---------- Footer ---------- */
 .footer { background: var(--orange-dark); color: var(--on-orange); }
 .footer .wrap { display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: center; justify-content: space-between; padding-top: 48px; padding-bottom: 48px; font-size: 16px; line-height: 24px; }
 .footer img { display: block; width: 348px; max-width: 100%; height: auto; }
-@media (max-width: 760px) { .cta .wrap { min-height: 0; padding-top: 72px; padding-bottom: 72px; } .big-link { font-size: 34px; } }
 
 /* ---------- Photo placeholders with parallax layer ---------- */
 .photo { position: relative; overflow: hidden; border-radius: var(--radius-md); background: repeating-linear-gradient(135deg, rgba(46, 33, 25, .06) 0 2px, transparent 2px 22px), var(--tan-dark); display: flex; align-items: center; justify-content: center; }
