@@ -242,7 +242,7 @@ ${paras(x.description)}
       return `<section class="photo-gallery" aria-label="${esc(name)}">
 <div class="wrap">
 ${str(gl.eyebrow) ? `<p class="eyebrow">${esc(gl.eyebrow)}</p>\n` : ''}<ul class="photo-grid" data-title="${esc(name)}">
-${list.map((x, i) => `<li class="grid-item"${i >= GALLERY_FIRST ? ' data-extra' : ''}${x.text ? ` data-caption="${esc(x.text)}"` : ''}><button type="button" class="grid-open" aria-label="View photo ${i + 1} of ${list.length} full size">${photoImg(x.src, x.text || `${name}, photo ${i + 1}`, '(max-width: 640px) calc(50vw - 30px), (max-width: 1000px) calc(33vw - 30px), 420px', ' loading="lazy" decoding="async"')}</button>${x.text ? `<p class="grid-caption" aria-hidden="true">${esc(x.text)}</p>` : ''}</li>`).join('\n')}
+${list.map((x, i) => `<li class="grid-item"${i >= GALLERY_FIRST ? ' data-extra' : ''}${x.text ? ` data-caption="${esc(x.text)}"` : ''}><button type="button" class="grid-open" aria-label="View photo ${i + 1} of ${list.length} full size">${photoImg(x.src, x.text || `${name}, photo ${i + 1}`, '(max-width: 640px) calc(50vw - 30px), (max-width: 1000px) calc(33vw - 30px), 420px', ' loading="lazy" decoding="async"')}</button></li>`).join('\n')}
 </ul>
 ${list.length > GALLERY_FIRST ? `<button type="button" class="btn btn-secondary grid-more" hidden>Show all ${list.length} photos</button>\n` : ''}</div>
 </section>`;
