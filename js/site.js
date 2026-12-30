@@ -129,12 +129,16 @@
     var slide = slides[k];
     var img = $('img', slide);
     // Photos keep their own shape; placeholders use the gallery's frame shape
-    photo.style.aspectRatio = img && img.naturalWidth ? img.naturalWidth + ' / ' + img.naturalHeight
-      : g.classList.contains('gallery-wide') ? '21 / 9' : '3 / 2';
+    // (a slide not viewed yet hasn't loaded, so fall back to the width/height the build wrote)
+    var w = img && (img.naturalWidth || +img.getAttribute('width')), h = img && (img.naturalHeight || +img.getAttribute('height'));
+    photo.style.aspectRatio = w && h ? w + ' / ' + h : g.classList.contains('gallery-wide') ? '21 / 9' : '3 / 2';
     if (img) {
       photo.innerHTML = '';
-      var big = img.cloneNode();
-      if (img.dataset.full) big.src = img.dataset.full;
+      // A fresh image at full size (the 2400px web copy when the build made one)
+      var big = new Image();
+      big.alt = img.alt;
+      big.decoding = 'async';
+      big.src = img.dataset.full || img.currentSrc || img.src;
       big.style.objectFit = 'contain';
       photo.appendChild(big);
     } else {

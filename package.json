@@ -1,0 +1,8 @@
+{
+  "name": "sunder-site",
+  "private": true,
+  "description": "Build step only: scripts/build.mjs fills the pages from content/ and resizes uploaded photos.",
+  "scripts": { "build": "node scripts/build.mjs" },
+  "dependencies": { "sharp": "0.35.6" },
+  "engines": { "node": ">=20" }
+}

@@ -4,13 +4,69 @@
 //
 // Each page has <!-- cms:NAME:start --> / <!-- cms:NAME:end --> markers; everything between
 // a pair is rewritten here on every build. Edit that markup in this file, not in the HTML.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
+import { dirname, join, basename, extname } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(root, p), 'utf8');
 const json = (p) => JSON.parse(read(p));
+
+// ---------- Photos: web-size copies of everything Ky uploads ----------
+// Each upload in assets/uploads/ becomes WebP copies at 800, 1600 and 2400px wide in assets/uploads/web/,
+// turned upright and with all metadata (including GPS location) stripped. The pages use those copies
+// (srcset, plus the 2400px one for the full-size viewer). The file name carries a hash of the original,
+// so replacing a photo under the same name never shows a cached old one.
+// On Vercel the originals are then left out of the deployment: they stay in the GitHub repo for the editor,
+// but aren't served on the site. Without sharp installed (a plain local run), pages use the originals.
+const UPLOADS = 'assets/uploads';
+const WIDTHS = [800, 1600, 2400];
+const photos = new Map(); // "/assets/uploads/x.jpg" -> { src, srcset, full, width, height }
+let sharp = null;
+try { sharp = (await import('sharp')).default; } catch { console.warn('sharp not installed: pages will use the original photos'); }
+if (sharp && existsSync(join(root, UPLOADS))) {
+  const out = join(root, UPLOADS, 'web');
+  mkdirSync(out, { recursive: true });
+  const converted = [];
+  for (const file of readdirSync(join(root, UPLOADS))) {
+    if (!/\.(jpe?g|png|webp|heic|heif|tiff?|avif)$/i.test(file)) continue;
+    const srcPath = join(root, UPLOADS, file);
+    try {
+      const buf = readFileSync(srcPath);
+      const hash = createHash('sha1').update(buf).digest('hex').slice(0, 8);
+      const stem = basename(file, extname(file)).replace(/[^\w-]+/g, '-');
+      const meta = await sharp(buf).rotate().metadata();
+      const upright = (meta.orientation || 1) >= 5 ? { w: meta.height, h: meta.width } : { w: meta.width, h: meta.height };
+      const widths = [...new Set(WIDTHS.map((w) => Math.min(w, upright.w)))];
+      const made = [];
+      for (const w of widths) {
+        const name = `${stem}-${hash}-${w}.webp`;
+        if (!existsSync(join(out, name))) await sharp(buf).rotate().resize({ width: w, withoutEnlargement: true }).webp({ quality: 80 }).toFile(join(out, name));
+        made.push({ w, url: `/${UPLOADS}/web/${name}` });
+      }
+      const mid = made.find((m) => m.w >= Math.min(1600, upright.w)) || made[made.length - 1];
+      photos.set(`/${UPLOADS}/${file}`, {
+        src: mid.url,
+        srcset: made.map((m) => `${m.url} ${m.w}w`).join(', '),
+        full: made[made.length - 1].url,
+        width: mid.w,
+        height: Math.round((mid.w * upright.h) / upright.w),
+      });
+      converted.push(srcPath);
+    } catch (e) {
+      console.warn(`Could not resize ${file}: ${e.message}. The page will use the original.`);
+    }
+  }
+  if (process.env.VERCEL) for (const p of converted) rmSync(p);
+  console.log(`Photos: ${converted.length} resized to WebP${process.env.VERCEL ? '; originals left out of the deployment' : ''}`);
+}
+// An <img> for an uploaded photo: the web copies when there are some, else the original
+function photoImg(path, alt, sizes, extra = '') {
+  const p = photos.get(path);
+  if (!p) return `<img src="${esc(path)}" alt="${esc(alt)}"${extra}>`;
+  return `<img src="${p.src}" srcset="${p.srcset}" sizes="${sizes}" width="${p.width}" height="${p.height}" data-full="${p.full}" alt="${esc(alt)}"${extra}>`;
+}
 
 const str = (v) => String(v ?? '').trim();
 const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -37,7 +93,7 @@ function gallery(title, photos, wide) {
   const list = (photos || []).filter((p) => p && p.image);
   const label = wide ? 'Wide project photo' : 'Project photo';
   const slides = list.length
-    ? list.map((p) => `<div class="gallery-slide"><img src="${esc(p.image)}" alt="${esc(p.alt || title)}" loading="lazy" decoding="async"></div>`).join('\n')
+    ? list.map((p) => `<div class="gallery-slide">${photoImg(p.image, p.alt || title, wide ? '(max-width: 1360px) calc(100vw - 48px), 1280px' : '(max-width: 1000px) calc(100vw - 48px), 740px', ' loading="lazy" decoding="async"')}</div>`).join('\n')
     : Array.from({ length: 5 }, (_, i) => `<div class="gallery-slide"><span class="photo-label">${label} ${i + 1} of 5</span></div>`).join('\n');
   return `<div class="gallery${wide ? ' gallery-wide' : ''}" data-title="${esc(title)}">
 <div class="photo gallery-frame">
@@ -79,7 +135,7 @@ const shared = {
   const a = json('content/about.json');
 
   const photo = a.portrait
-    ? `<div class="photo owner-photo"><img src="${esc(a.portrait)}" alt="${esc(a.portrait_alt || 'Ky, owner of Sunder Construction')}" loading="lazy" decoding="async"></div>`
+    ? `<div class="photo owner-photo">${photoImg(a.portrait, a.portrait_alt || 'Ky, owner of Sunder Construction', '(max-width: 560px) calc(100vw - 48px), 426px', ' loading="lazy" decoding="async"')}</div>`
     : `<div class="photo owner-photo">\n<span class="photo-label">Portrait of Ky</span>\n</div>`;
   const quote = curly(a.quote);
 
@@ -198,3 +254,6 @@ ${(c.steps || []).map((s, i) => `<li class="step"><span class="step-num" aria-hi
 page('404.html', shared);
 
 console.log('Built index, projects, contact and 404 pages from content/');
+
+// On Vercel the project folder is what gets served, so don't publish the build tooling (sharp) with the site
+if (process.env.VERCEL) rmSync(join(root, 'node_modules'), { recursive: true, force: true });
