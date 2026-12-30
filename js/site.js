@@ -38,7 +38,15 @@
 
   function onScroll() {
     var y = window.scrollY || doc.scrollTop || 0;
-    if (nav) nav.classList.toggle('is-compact', y > 16);
+    // Two thresholds, not one: compacting shrinks the nav by ~30px, which moves the page under it and makes the
+    // browser nudge the scroll position. With a single cut-off that nudge flips the nav back and forth every
+    // frame (the "fuzzy logo" flicker). Compact past 64px, expand only near the very top; the gap is wider
+    // than the size change, so the nudge can't cross back over.
+    if (nav) {
+      var compact = nav.classList.contains('is-compact');
+      if (!compact && y > 64) nav.classList.add('is-compact');
+      else if (compact && y < 8) nav.classList.remove('is-compact');
+    }
     if (bg) bg.classList.toggle('is-on', trigger ? trigger.getBoundingClientRect().bottom < window.innerHeight : true);
   }
 

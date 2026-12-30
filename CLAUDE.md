@@ -59,7 +59,7 @@ The header, nav and footer markup is repeated in each HTML file. If you change o
 
 ## Design details to preserve
 
-- **Nav**: the spiral mark and wordmark sit side by side at 35px, shrinking together to 26px after 16px of scroll. The nav is 82% tan with blur. On phones a tap-to-call number appears. There's no estimate button in the nav; it was removed as redundant with the Contact link.
+- **Nav**: the spiral mark and wordmark sit side by side at 35px, shrinking together to 26px once you scroll past 64px, and growing back only under 8px. Keep those two thresholds apart (more than the ~30px the nav shrinks by): a single cut-off makes the nav flicker between sizes, because the browser nudges the scroll position when the nav changes height. The nav is 82% tan with blur. On phones a tap-to-call number appears. There's no estimate button in the nav; it was removed as redundant with the Contact link.
 - **Animated hero spiral** (About and Projects): an inline SVG that masks the static artwork with a stroked centerline path. The `.sp-*` CSS animations draw it from the center outward, pop in the five dots, then a fill rect completes the edges. It's inline on purpose: an animated SVG loaded via `<img>` only plays once per page, because browsers share one animation clock per image URL.
 - **Fixed background spiral** (`.bg-mark`): 7% opacity behind content. On About and Projects it fades in once the first green section has scrolled past (`data-after`; on Projects it falls back to the image gallery band if the featured section is switched off). Contact has none.
 - **Green sections** (`.slant`, the name is historical): flat, full width. The angled and scroll-driven angle treatments were tried and removed.
