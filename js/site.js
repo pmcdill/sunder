@@ -126,9 +126,11 @@
     $('.lb-title', lb).textContent = g.dataset.title || 'Project';
     $('.lb-counter', lb).textContent = 'Photo ' + (k + 1) + ' of ' + n;
     var photo = $('.lb-photo', lb);
-    photo.style.aspectRatio = g.classList.contains('gallery-wide') ? '21 / 9' : '3 / 2';
     var slide = slides[k];
     var img = $('img', slide);
+    // Photos keep their own shape; placeholders use the gallery's frame shape
+    photo.style.aspectRatio = img && img.naturalWidth ? img.naturalWidth + ' / ' + img.naturalHeight
+      : g.classList.contains('gallery-wide') ? '21 / 9' : '3 / 2';
     if (img) {
       photo.innerHTML = '';
       var big = img.cloneNode();
