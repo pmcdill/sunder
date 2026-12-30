@@ -253,6 +253,13 @@ html.lb-lock, html.lb-lock body { overflow: hidden; }
 /* Beat `.site > :not(.bg-mark)` (position: relative), which otherwise pins the viewer to the top of the page
    instead of the screen, so it scrolled with the page and opening it jumped the page to the top. */
 .site > .lightbox { position: fixed; }
+/* Pinch zoom (site.js): the zoomed photo may spread over the whole viewer; the bar stays on top and readable */
+.lightbox { overflow: hidden; }
+.lb-bar { position: relative; z-index: 2; }
+.lightbox.is-zoomed .lb-photo { overflow: visible; z-index: 1; }
+.lightbox.is-zoomed .lb-caption { visibility: hidden; }
+.lightbox.is-zoomed .lb-btn { background: var(--ink); }
+.lightbox.is-zoomed .lb-bar > div { text-shadow: 0 1px 6px rgba(46, 33, 25, .9); }
 @media (max-width: 760px), (max-height: 500px) {
   /* Phones (upright, or sideways = short screens): title, counter and Close pinned to the top;
      the photo fills the space below; swipe instead of arrows */

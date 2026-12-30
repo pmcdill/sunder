@@ -82,6 +82,7 @@
 
   var lb = $('#lightbox');
   var lbState = null; // { gallery, index }
+  var zoom = { s: 1, x: 0, y: 0 }; // pinch zoom in the viewer (scale, offset in px); reset for each photo
 
   function setupGallery(g) {
     var title = g.dataset.title || 'Project';
@@ -133,6 +134,8 @@
   function itemsOf(g) { return $$('.gallery-slide, .grid-item', g); }
   function renderLightbox() {
     var g = lbState.gallery, slides = itemsOf(g), n = slides.length, k = lbState.index;
+    zoom = { s: 1, x: 0, y: 0 };
+    lb.classList.remove('is-zoomed');
     $('.lb-title', lb).textContent = g.dataset.title || 'Project';
     $('.lb-counter', lb).textContent = 'Photo ' + (k + 1) + ' of ' + n;
     // Gallery photos can carry a description (data-caption): shown under the photo
@@ -189,29 +192,111 @@
       if (e.key === 'ArrowLeft') stepLightbox(-1);
       if (e.key === 'ArrowRight') stepLightbox(1);
     });
-    // Swipe left/right to page through photos (touch and pen; the arrows are hidden on phones).
-    // The photo follows the finger, then slides off if the swipe went far enough, or springs back.
-    var swipe = null;
+    // Touch gestures in the viewer (touch and pen; there are no arrows on phones):
+    // - one finger left/right: next/previous photo (the photo follows the finger, then slides off or springs back)
+    // - two fingers: pinch to zoom, up to 5x, around the point between the fingers
+    // - one finger while zoomed: move around the photo; double-tap: zoom in there, or back out
     var lbPhoto = $('.lb-photo', lb);
+    var pts = {}, gesture = null, lastTap = null;
     function setShift(x, animate) {
       lbPhoto.style.transition = animate && !reduce ? 'transform .18s ease-out' : 'none';
       lbPhoto.style.transform = x ? 'translateX(' + x + 'px)' : '';
     }
+    function zoomImg() { return $('img', lbPhoto); }
+    function boxCenter() { var r = lbPhoto.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, r: r }; }
+    function applyZoom(animate) {
+      var img = zoomImg(); if (!img) return;
+      img.style.transition = animate && !reduce ? 'transform .2s ease-out' : 'none';
+      img.style.transform = zoom.s > 1 ? 'translate(' + zoom.x + 'px,' + zoom.y + 'px) scale(' + zoom.s + ')' : '';
+      lb.classList.toggle('is-zoomed', zoom.s > 1);
+    }
+    function resetZoom(animate) { zoom = { s: 1, x: 0, y: 0 }; applyZoom(animate); }
+    // Keep the zoomed photo covering the screen edge to edge (never dragged off into empty space)
+    function clampZoom() {
+      var img = zoomImg(); if (!img) return;
+      zoom.s = Math.min(5, Math.max(1, zoom.s));
+      var c = boxCenter(), nw = img.naturalWidth || c.r.width, nh = img.naturalHeight || c.r.height;
+      var fit = Math.min(c.r.width / nw, c.r.height / nh), cw = nw * fit * zoom.s, ch = nh * fit * zoom.s;
+      var vw = lb.clientWidth, vh = lb.clientHeight;
+      zoom.x = cw <= vw ? 0 : Math.min(cw / 2 - c.x, Math.max(vw - c.x - cw / 2, zoom.x));
+      zoom.y = ch <= vh ? 0 : Math.min(ch / 2 - c.y, Math.max(vh - c.y - ch / 2, zoom.y));
+    }
+    function startPinch() {
+      var ids = Object.keys(pts), a = pts[ids[0]], b = pts[ids[1]], c = boxCenter();
+      var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      // the spot on the photo under the fingers stays under them as they spread or move
+      gesture = { type: 'pinch', d0: Math.hypot(a.x - b.x, a.y - b.y) || 1, s0: zoom.s,
+        ux: (mx - c.x - zoom.x) / zoom.s, uy: (my - c.y - zoom.y) / zoom.s };
+    }
+    function startOne(id, x, y) {
+      gesture = zoom.s > 1 ? { type: 'pan', id: id, x: x, y: y, x0: zoom.x, y0: zoom.y, moved: false }
+        : { type: 'swipe', id: id, x: x, y: y, dx: 0, horiz: null, moved: false };
+    }
+    function tap(x, y) {
+      var now = Date.now();
+      if (lastTap && now - lastTap.t < 320 && Math.hypot(x - lastTap.x, y - lastTap.y) < 40) {
+        lastTap = null;
+        if (zoom.s > 1) { resetZoom(true); return; }
+        var c = boxCenter();
+        zoom = { s: 2.5, x: (x - c.x) * -1.5, y: (y - c.y) * -1.5 };
+        clampZoom(); applyZoom(true);
+      } else lastTap = { t: now, x: x, y: y };
+    }
     lb.addEventListener('pointerdown', function (e) {
-      if (e.pointerType === 'mouse' || !e.isPrimary || e.target.closest('.lb-bar, .lb-btn')) return;
-      swipe = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, horiz: null };
+      if (e.pointerType === 'mouse' || e.target.closest('.lb-bar, .lb-btn') || !zoomImg()) return;
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var n = Object.keys(pts).length;
+      if (n === 2) {
+        if (gesture && gesture.type === 'swipe') setShift(0, true);
+        lastTap = null;
+        startPinch();
+      } else if (n === 1) startOne(e.pointerId, e.clientX, e.clientY);
     });
     lb.addEventListener('pointermove', function (e) {
-      if (!swipe || e.pointerId !== swipe.id) return;
-      var dx = e.clientX - swipe.x, dy = e.clientY - swipe.y;
-      if (swipe.horiz === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) swipe.horiz = Math.abs(dx) > Math.abs(dy);
-      if (!swipe.horiz) return;
-      swipe.dx = dx;
+      if (!pts[e.pointerId] || !gesture) return;
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      if (gesture.type === 'pinch') {
+        var ids = Object.keys(pts); if (ids.length < 2) return;
+        var a = pts[ids[0]], b = pts[ids[1]], c = boxCenter();
+        zoom.s = Math.min(5, Math.max(.8, gesture.s0 * Math.hypot(a.x - b.x, a.y - b.y) / gesture.d0));
+        zoom.x = (a.x + b.x) / 2 - c.x - gesture.ux * zoom.s;
+        zoom.y = (a.y + b.y) / 2 - c.y - gesture.uy * zoom.s;
+        if (zoom.s >= 1) clampZoom();
+        var img = zoomImg(); img.style.transition = 'none';
+        img.style.transform = 'translate(' + zoom.x + 'px,' + zoom.y + 'px) scale(' + zoom.s + ')';
+        lb.classList.add('is-zoomed');
+        return;
+      }
+      if (e.pointerId !== gesture.id) return;
+      var dx = e.clientX - gesture.x, dy = e.clientY - gesture.y;
+      if (Math.abs(dx) > 8 || Math.abs(dy) > 8) gesture.moved = true;
+      if (gesture.type === 'pan') {
+        zoom.x = gesture.x0 + dx; zoom.y = gesture.y0 + dy;
+        clampZoom(); applyZoom(false);
+        return;
+      }
+      if (gesture.horiz === null && gesture.moved) gesture.horiz = Math.abs(dx) > Math.abs(dy);
+      if (!gesture.horiz) return;
+      gesture.dx = dx;
       setShift(dx, false);
     });
-    function endSwipe(e) {
-      if (!swipe || e.pointerId !== swipe.id) return;
-      var dx = swipe.dx; swipe = null;
+    function endPointer(e) {
+      if (!pts[e.pointerId]) return;
+      delete pts[e.pointerId];
+      var g = gesture, left = Object.keys(pts);
+      if (!g) return;
+      if (g.type === 'pinch') {
+        if (zoom.s < 1.05) resetZoom(true); else { clampZoom(); applyZoom(true); }
+        // a finger still down carries on as a pan (or nothing, if the photo is back at full view)
+        if (left.length === 1 && zoom.s > 1) startOne(+left[0], pts[left[0]].x, pts[left[0]].y);
+        else gesture = null;
+        return;
+      }
+      if (e.pointerId !== g.id) return;
+      gesture = null;
+      if (!g.moved && e.type === 'pointerup') { if (g.type === 'swipe') setShift(0, false); tap(e.clientX, e.clientY); return; }
+      if (g.type === 'pan') return;
+      var dx = g.dx;
       if (Math.abs(dx) < 50 || e.type === 'pointercancel') { setShift(0, true); return; }
       var dir = dx < 0 ? 1 : -1;
       if (reduce) { setShift(0, false); stepLightbox(dir); return; }
@@ -224,11 +309,11 @@
         setShift(0, true);
       }, 180);
     }
-    lb.addEventListener('pointerup', endSwipe);
-    lb.addEventListener('pointercancel', endSwipe);
+    lb.addEventListener('pointerup', endPointer);
+    lb.addEventListener('pointercancel', endPointer);
     lb.addEventListener('close', function () {
       document.documentElement.classList.remove('lb-lock');
-      swipe = null; setShift(0, false);
+      pts = {}; gesture = null; lastTap = null; setShift(0, false); resetZoom(false);
       if (lbState && lbState.opener) lbState.opener.focus({ preventScroll: true });
       if (lbState && window.scrollY !== lbState.scrollY) window.scrollTo(0, lbState.scrollY);
       lbState = null;
