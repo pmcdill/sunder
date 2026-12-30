@@ -45,7 +45,7 @@ The header, nav and footer markup is repeated in each HTML file. If you change o
 
 - Colours: orange-light `#bb5727`, orange-dark `#b04325`, orange-mark `#cd6328`, tan-light `#ebddc9` (page background), tan-dark `#dac6a9`, green-light `#a1a281` (accent sections), green-dark `#8d8954`, ink `#2e2119`, ink-muted `#5c4838`.
 - Type: display headings are **BD Plakatbau**, always uppercase. Body copy and buttons are **Stymie**; buttons use semibold (600) with letter-spacing .08em. Both are licensed fonts that aren't loaded yet; the site falls back to Bowlby One and Rokkitt (400/600/700) from Google Fonts. To use the real fonts, self-host woff2 files with `@font-face` rules in `css/tokens.css`; the font stacks already list them first. Include a semibold or medium Stymie for the buttons.
-- Heading sizes: page titles 64px (44px on phones), section and project titles 40px, step titles 28px, "Meet Ky" 26px.
+- Heading sizes: page titles 64px (44px on phones; the homepage line under the wordmark, "Construction", scales down further with the screen width so it never runs off the edge, see `.hero-title .line-2`), section and project titles 40px, step titles 28px, "Meet Ky" 26px.
 - Two-colour headlines: first word orange-dark (`.accent`), the rest ink.
 - Buttons: large is 48px tall with 15px text.
 
