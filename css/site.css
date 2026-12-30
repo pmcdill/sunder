@@ -114,7 +114,8 @@ html.draw-mark .nm-fill { opacity: 0; animation: sp-fill .3s ease 2s forwards; }
    9.2 ≈ its width in Bowlby One per px of font size, plus a little room; 80px / 48px = the page's side padding. */
 .hero-title .line-2 { font-size: min(64px, calc((100vw - 80px) / 9.2)); }
 @media (max-width: 560px) { .hero-title .line-2 { font-size: min(44px, calc((100vw - 48px) / 9.2)); } }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-height: 500px) {
+  /* phones, upright or sideways */
   .about-hero { padding-top: 16px; }
   .about-hero-text { padding: 16px 0 56px; }
   /* No big spiral under the homepage intro on phones (Paul's call); the nav logo draw carries the animation there. */
@@ -252,8 +253,9 @@ html.lb-lock, html.lb-lock body { overflow: hidden; }
 /* Beat `.site > :not(.bg-mark)` (position: relative), which otherwise pins the viewer to the top of the page
    instead of the screen, so it scrolled with the page and opening it jumped the page to the top. */
 .site > .lightbox { position: fixed; }
-@media (max-width: 760px) {
-  /* Phones: title, counter and Close pinned to the top; the photo fills the space below; swipe instead of arrows */
+@media (max-width: 760px), (max-height: 500px) {
+  /* Phones (upright, or sideways = short screens): title, counter and Close pinned to the top;
+     the photo fills the space below; swipe instead of arrows */
   .lightbox { height: 100vh; height: 100dvh; justify-content: flex-start; gap: 16px; padding: max(12px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom)); background: var(--ink); }
   .lb-bar { flex-wrap: nowrap; align-items: flex-start; }
   .lb-title { font-size: 22px; }
@@ -264,6 +266,17 @@ html.lb-lock, html.lb-lock body { overflow: hidden; }
   .lb-photo { max-height: calc(100vh - 160px); max-height: calc(100dvh - 160px); }
   .lightbox:has(.lb-caption:not([hidden])) .lb-photo { max-height: calc(100vh - 220px); max-height: calc(100dvh - 220px); }
   .lb-caption { font-size: 16px; line-height: 24px; }
+}
+@media (max-height: 500px) {
+  /* Phone held sideways: a slim one-line bar and a slim description, so the photo gets the height */
+  .lightbox { gap: 8px; padding: 6px 16px 8px; }
+  .lb-bar { align-items: center; }
+  .lb-bar > div { display: flex; align-items: baseline; gap: 12px; }
+  .lb-title { font-size: 18px; }
+  .lb-counter { margin-top: 0; font-size: 15px; }
+  .lb-caption { font-size: 15px; line-height: 20px; }
+  .lb-photo { max-height: calc(100vh - 70px); max-height: calc(100dvh - 70px); }
+  .lightbox:has(.lb-caption:not([hidden])) .lb-photo { max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); }
 }
 
 /* ---------- Contact ---------- */
