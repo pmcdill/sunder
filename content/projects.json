@@ -39,12 +39,28 @@
     "show": true,
     "eyebrow": "Gallery",
     "photos": [
-      "/assets/uploads/20241004_114314.jpg",
-      "/assets/uploads/20240719_090700.jpg",
-      "/assets/uploads/20260608_162652.jpg",
-      "/assets/uploads/20230629_203154.jpg",
-      "/assets/uploads/20230629_203013.jpg"
-    ]
+      {
+        "src": "/assets/uploads/20241004_114314.jpg",
+        "description": "Nickel Gap paneling"
+      },
+      {
+        "src": "/assets/uploads/20240719_090700.jpg",
+        "description": "Stain grade window trim install with a beautiful view"
+      },
+      {
+        "src": "/assets/uploads/20260608_162652.jpg",
+        "description": "Simple kitchen"
+      },
+      {
+        "src": "/assets/uploads/20230629_203154.jpg",
+        "description": "Low light bathroom"
+      },
+      {
+        "src": "/assets/uploads/20230629_203013.jpg",
+        "description": "Custom shower"
+      }
+    ],
+    "title": "More of the work"
   },
   "cta": "Start yours"
 }
