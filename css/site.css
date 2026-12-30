@@ -53,6 +53,14 @@ a:hover { color: var(--orange-dark); }
 .nav.is-compact .nav-in { padding-top: 10px; padding-bottom: 10px; }
 .nav-brand { display: flex; align-items: center; gap: 10px; transition: gap .25s ease; }
 .nav-mark, .nav-logo { display: block; height: 35px; width: auto; transition: height .25s ease; }
+.nav-mark { aspect-ratio: 718 / 673; overflow: visible; }
+/* Nav logo draw (first page of a visit; html.draw-mark is set by a small script in each page's <head>):
+   the same centre-out stroke reveal as the hero spiral, quicker. Otherwise it shows fully drawn. */
+.nm-path { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+.nm-dot { transform-box: fill-box; transform-origin: center; }
+html.draw-mark .nm-path { stroke-dashoffset: 1; animation: sp-draw 1.4s cubic-bezier(.45, .05, .25, 1) .3s forwards; }
+html.draw-mark .nm-dot { transform: scale(0); animation: sp-pop .35s cubic-bezier(.2, .7, .3, 1) forwards; }
+html.draw-mark .nm-fill { opacity: 0; animation: sp-fill .3s ease 2s forwards; }
 .nav.is-compact .nav-brand { gap: 8px; }
 .nav.is-compact .nav-mark, .nav.is-compact .nav-logo { height: 26px; }
 .nav-brand:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
@@ -300,6 +308,7 @@ html:not(.no-js) .photo-grid:not(.is-all) .grid-item[data-extra] { display: none
   .line, .form-done h3::before { animation: none; }
   .nav-ul, .btn, .nav-in, .nav-brand, .nav-mark, .nav-logo, .bg-mark, .nav-toggle .bar { transition: none; }
   .sp-path, .sp-dot, .sp-fill { animation: none; }
+  html.draw-mark .nm-path, html.draw-mark .nm-dot, html.draw-mark .nm-fill { animation: none; stroke-dashoffset: 0; transform: none; opacity: 1; }
   .grid-open img { transition: none; }
   .grid-open:hover img { transform: none; }
   .sp-fill { opacity: 1; }
