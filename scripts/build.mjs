@@ -234,13 +234,15 @@ ${paras(x.description)}
       const list = (gl.photos || []).map((x) => (typeof x === 'string' ? x : x && x.image)).filter(Boolean);
       if (gl.show === false || !list.length) return '';
       const GALLERY_FIRST = 12;
-      const title = str(gl.title) || 'More of the work';
-      return `<section class="wrap photo-gallery" aria-labelledby="gallery-title">
-${str(gl.eyebrow) ? `<p class="eyebrow">${esc(gl.eyebrow)}</p>\n` : ''}<h2 class="h2" id="gallery-title">${esc(title)}</h2>
-<ul class="photo-grid" data-title="${esc(title)}">
-${list.map((src, i) => `<li class="grid-item"${i >= GALLERY_FIRST ? ' data-extra' : ''}><button type="button" class="grid-open" aria-label="View photo ${i + 1} of ${list.length} full size">${photoImg(src, `${title}, photo ${i + 1}`, '(max-width: 640px) calc(50vw - 30px), (max-width: 1000px) calc(33vw - 30px), 420px', ' loading="lazy" decoding="async"')}</button></li>`).join('\n')}
+      const name = str(gl.eyebrow) || 'Gallery';
+      // Full-width band in tan-dark (the Contact form's colour); the small label is the section's only heading text
+      return `<section class="photo-gallery" aria-label="${esc(name)}">
+<div class="wrap">
+${str(gl.eyebrow) ? `<p class="eyebrow">${esc(gl.eyebrow)}</p>\n` : ''}<ul class="photo-grid" data-title="${esc(name)}">
+${list.map((src, i) => `<li class="grid-item"${i >= GALLERY_FIRST ? ' data-extra' : ''}><button type="button" class="grid-open" aria-label="View photo ${i + 1} of ${list.length} full size">${photoImg(src, `${name}, photo ${i + 1}`, '(max-width: 640px) calc(50vw - 30px), (max-width: 1000px) calc(33vw - 30px), 420px', ' loading="lazy" decoding="async"')}</button></li>`).join('\n')}
 </ul>
-${list.length > GALLERY_FIRST ? `<button type="button" class="btn btn-secondary grid-more" hidden>Show all ${list.length} photos</button>\n` : ''}</section>`;
+${list.length > GALLERY_FIRST ? `<button type="button" class="btn btn-secondary grid-more" hidden>Show all ${list.length} photos</button>\n` : ''}</div>
+</section>`;
     })(),
     cta: `<a class="big-link" href="/contact">${linkText(p.cta || 'Start yours')} →</a>`,
   });

@@ -38,7 +38,6 @@
   "gallery": {
     "show": true,
     "eyebrow": "Gallery",
-    "title": "More of the work",
     "photos": [
       "/assets/uploads/20241004_114314.jpg",
       "/assets/uploads/20240719_090700.jpg",
