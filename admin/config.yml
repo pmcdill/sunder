@@ -186,4 +186,5 @@ collections:
           - { name: email, label: Email address, widget: string, pattern: ['^[^@\s]+@[^@\s]+\.[^@\s]+$', "Enter an email address, like name@example.com"] }
           - { name: service_area, label: Service area, widget: string, hint: "Shown as 'Serving …', e.g. Central Oregon" }
           - { name: credentials, label: Licensed line, widget: string, default: "Licensed, bonded & insured" }
+          - { name: facebook, label: Facebook page, widget: string, required: false, pattern: ['^https?://', "Paste the full address, starting with https://"], hint: "e.g. https://www.facebook.com/SunderBend. Shown in every footer and on the Contact page. Leave empty to hide it." }
           - { name: license, label: License number, widget: string, hint: "Just the number, e.g. 245070. Shown as 'License #245070'." }

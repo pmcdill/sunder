@@ -118,11 +118,14 @@ const area = str(b.service_area);
 const creds = str(b.credentials);
 const license = str(b.license).replace(/^#/, '');
 const serving = area ? `Serving ${esc(area)}` : '';
+const facebook = /^https?:\/\//i.test(str(b.facebook)) ? str(b.facebook) : '';
+// "https://www.facebook.com/SunderBend/" → "facebook.com/SunderBend"
+const facebookShort = facebook.replace(/^https?:\/\/(www\.|m\.)?/i, '').replace(/\/+$/, '');
 const licenseLine = [esc(creds), license ? `License #${esc(license)}` : ''].filter(Boolean).join(' · ');
 
 const shared = {
   navphone: phone ? `<a class="nav-phone" href="tel:${esc(tel)}">${esc(phone)}</a>` : '',
-  footer: `<span>${[esc(phone), email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : '', serving].filter(Boolean).join(' · ')}</span>
+  footer: `<span>${[esc(phone), email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : '', facebook ? `<a href="${esc(facebook)}" rel="noopener">Facebook</a>` : '', serving].filter(Boolean).join(' · ')}</span>
 <span>${[licenseLine, `© ${new Date().getFullYear()}`].filter(Boolean).join(' · ')}</span>`,
 };
 
@@ -149,6 +152,7 @@ const shared = {
     areaServed: area || undefined,
     telephone: tel || undefined,
     email: email || undefined,
+    sameAs: facebook ? [facebook] : undefined,
     address: { '@type': 'PostalAddress', addressLocality: 'Bend', addressRegion: 'OR', addressCountry: 'US' },
   };
 
@@ -248,6 +252,7 @@ ${list.length > GALLERY_FIRST ? `<button type="button" class="btn btn-secondary 
   const lines = [
     phone ? `<a href="tel:${esc(tel)}">${esc(phone)}</a>` : '',
     email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : '',
+    facebook ? `<a href="${esc(facebook)}" rel="noopener">${esc(facebookShort)}</a>` : '',
     serving ? `<span>${serving}</span>` : '',
     licenseLine ? `<span>${licenseLine}</span>` : '',
   ].filter(Boolean);
