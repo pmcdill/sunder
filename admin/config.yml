@@ -100,8 +100,8 @@ collections:
             collapsed: false
             fields:
               - { name: show, label: Show the featured project, widget: boolean, default: true, hint: "Turn off to hide the featured project. The client quote below has its own switch." }
-              - { name: title, label: Project name, widget: string }
-              - { name: description, label: Description, widget: text, hint: "Two or three sentences. Leave a blank line between paragraphs." }
+              - { name: title, label: Project name, widget: string, required: false }
+              - { name: description, label: Description, widget: text, required: false, hint: "Two or three sentences. Leave a blank line between paragraphs." }
               - name: photos
                 label: Photos
                 label_singular: photo
@@ -124,6 +124,7 @@ collections:
             label: Projects
             label_singular: project
             widget: list
+            required: false
             summary: "{{fields.title}} · {{fields.category}}"
             hint: "Add, remove or drag to reorder. Projects alternate photo left and right automatically."
             fields:
@@ -150,7 +151,7 @@ collections:
             fields:
               - { name: show, label: Show the image gallery, widget: boolean, default: true, hint: "Turn off to hide the gallery. Your photos stay saved here." }
               - { name: eyebrow, label: Small label above the heading, widget: string, required: false, default: Gallery }
-              - { name: title, label: Heading, widget: string, default: More of the work }
+              - { name: title, label: Heading, widget: string, required: false, default: More of the work }
               - { name: photos, label: Photos, widget: image, multiple: true, required: false, hint: "Pick or drop in as many photos as you like at once. Drag to reorder. The first 12 show right away; the rest behind a Show all button." }
           - { name: cta, label: Link text in the green box at the bottom, widget: string, default: Start yours, hint: "Goes to the Contact page. The arrow is added automatically." }
 

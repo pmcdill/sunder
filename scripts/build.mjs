@@ -197,7 +197,7 @@ ${caption ? `<figcaption>${caption}</figcaption>` : ''}
   const project = showFeatured ? `<p class="eyebrow">Featured project</p>
 ${gallery(f.title || 'Featured project', f.photos, true)}
 <div class="featured-meta">
-<h2 class="h2" id="featured-title">${esc(f.title)}</h2>
+${str(f.title) ? `<h2 class="h2" id="featured-title">${esc(f.title)}</h2>` : ''}
 ${paras(f.description) || '<p></p>'}
 </div>` : '';
 
@@ -207,7 +207,7 @@ ${paras(f.description) || '<p></p>'}
 <p class="lead">${esc(p.intro)}</p>`,
     // Green section: the featured project and/or the client quote; left out entirely when both are off
     featured: showFeatured || showQuote
-      ? `<section class="slant featured${showFeatured ? '' : ' quote-only'}" ${showFeatured ? 'aria-labelledby="featured-title"' : 'aria-label="What clients say"'}>
+      ? `<section class="slant featured${showFeatured ? '' : ' quote-only'}" ${showFeatured && str(f.title) ? 'aria-labelledby="featured-title"' : showFeatured ? 'aria-label="Featured project"' : 'aria-label="What clients say"'}>
 <div class="wrap">
 ${[project, quote].filter(Boolean).join('\n')}
 </div>

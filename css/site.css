@@ -138,6 +138,7 @@ a:hover { color: var(--orange-dark); }
 .featured-meta { display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: center; }
 .featured-meta h2 { flex: 1 1 480px; min-width: 0; font-size: 40px; line-height: 1.05; }
 .featured-meta p { flex: 1 1 380px; min-width: 0; margin: 0; }
+.project-list:not(:has(.project)) { display: none; } /* no projects yet: no empty gap */
 .project-list { display: flex; flex-direction: column; gap: 96px; padding-top: 120px; padding-bottom: 120px; }
 .project { display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: center; }
 .project:nth-child(even) { flex-direction: row-reverse; }
