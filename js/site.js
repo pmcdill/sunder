@@ -163,8 +163,14 @@
     if (!lb) return;
     lbState = { gallery: g, index: g._index, opener: document.activeElement };
     renderLightbox();
+    // Lock the page behind the viewer so a vertical drag doesn't scroll it
+    // (and make sure opening it never moves the page behind)
+    var y = window.scrollY;
+    lbState.scrollY = y;
+    document.documentElement.classList.add('lb-lock');
     if (lb.showModal) lb.showModal(); else lb.setAttribute('open', '');
-    $('.lb-close', lb).focus();
+    $('.lb-close', lb).focus({ preventScroll: true });
+    if (window.scrollY !== y) window.scrollTo(0, y);
   }
   function stepLightbox(d) {
     var n = itemsOf(lbState.gallery).length;
@@ -183,8 +189,48 @@
       if (e.key === 'ArrowLeft') stepLightbox(-1);
       if (e.key === 'ArrowRight') stepLightbox(1);
     });
+    // Swipe left/right to page through photos (touch and pen; the arrows are hidden on phones).
+    // The photo follows the finger, then slides off if the swipe went far enough, or springs back.
+    var swipe = null;
+    var lbPhoto = $('.lb-photo', lb);
+    function setShift(x, animate) {
+      lbPhoto.style.transition = animate && !reduce ? 'transform .18s ease-out' : 'none';
+      lbPhoto.style.transform = x ? 'translateX(' + x + 'px)' : '';
+    }
+    lb.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' || !e.isPrimary || e.target.closest('.lb-bar, .lb-btn')) return;
+      swipe = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, horiz: null };
+    });
+    lb.addEventListener('pointermove', function (e) {
+      if (!swipe || e.pointerId !== swipe.id) return;
+      var dx = e.clientX - swipe.x, dy = e.clientY - swipe.y;
+      if (swipe.horiz === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) swipe.horiz = Math.abs(dx) > Math.abs(dy);
+      if (!swipe.horiz) return;
+      swipe.dx = dx;
+      setShift(dx, false);
+    });
+    function endSwipe(e) {
+      if (!swipe || e.pointerId !== swipe.id) return;
+      var dx = swipe.dx; swipe = null;
+      if (Math.abs(dx) < 50 || e.type === 'pointercancel') { setShift(0, true); return; }
+      var dir = dx < 0 ? 1 : -1;
+      if (reduce) { setShift(0, false); stepLightbox(dir); return; }
+      setShift(-dir * window.innerWidth, true);
+      setTimeout(function () {
+        if (!lbState) return;
+        stepLightbox(dir);
+        setShift(dir * window.innerWidth * .35, false); // the next photo slides in from the side it came from
+        lbPhoto.getBoundingClientRect();
+        setShift(0, true);
+      }, 180);
+    }
+    lb.addEventListener('pointerup', endSwipe);
+    lb.addEventListener('pointercancel', endSwipe);
     lb.addEventListener('close', function () {
-      if (lbState && lbState.opener) lbState.opener.focus();
+      document.documentElement.classList.remove('lb-lock');
+      swipe = null; setShift(0, false);
+      if (lbState && lbState.opener) lbState.opener.focus({ preventScroll: true });
+      if (lbState && window.scrollY !== lbState.scrollY) window.scrollTo(0, lbState.scrollY);
       lbState = null;
     });
   }

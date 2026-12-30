@@ -245,7 +245,26 @@ html:not(.no-js) .photo-grid:not(.is-all) .grid-item[data-extra] { display: none
 .lb-btn { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0 16px; border: 2px solid var(--tan-light); border-radius: 999px; background: transparent; color: var(--tan-light); font-family: var(--font-display); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
 .lb-btn:hover { background: var(--tan-light); color: var(--ink); }
 .lb-btn:focus-visible { outline: 3px solid var(--tan-light); outline-offset: 3px; }
-@media (max-width: 760px) { .lightbox { padding: 16px; } .lb-stage { gap: 8px; } .lb-btn { padding: 0 12px; } }
+/* While the viewer is open the page behind it can't scroll, and the browser doesn't pan or
+   rubber-band inside it: swipes are handled in site.js. */
+html.lb-lock, html.lb-lock body { overflow: hidden; }
+.lightbox { overscroll-behavior: contain; touch-action: none; }
+/* Beat `.site > :not(.bg-mark)` (position: relative), which otherwise pins the viewer to the top of the page
+   instead of the screen, so it scrolled with the page and opening it jumped the page to the top. */
+.site > .lightbox { position: fixed; }
+@media (max-width: 760px) {
+  /* Phones: title, counter and Close pinned to the top; the photo fills the space below; swipe instead of arrows */
+  .lightbox { height: 100vh; height: 100dvh; justify-content: flex-start; gap: 16px; padding: max(12px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom)); background: var(--ink); }
+  .lb-bar { flex-wrap: nowrap; align-items: flex-start; }
+  .lb-title { font-size: 22px; }
+  /* photo and its description centred together in the space under the bar */
+  .lb-stage { margin-top: auto; justify-content: center; }
+  .lightbox::after { content: ""; margin-top: auto; }
+  .lb-prev, .lb-next { display: none; }
+  .lb-photo { max-height: calc(100vh - 160px); max-height: calc(100dvh - 160px); }
+  .lightbox:has(.lb-caption:not([hidden])) .lb-photo { max-height: calc(100vh - 220px); max-height: calc(100dvh - 220px); }
+  .lb-caption { font-size: 16px; line-height: 24px; }
+}
 
 /* ---------- Contact ---------- */
 .contact { display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start; padding-top: 80px; padding-bottom: 96px; }
