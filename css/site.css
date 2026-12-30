@@ -116,9 +116,9 @@ html.draw-mark .nm-fill { opacity: 0; animation: sp-fill .3s ease 2s forwards; }
 @media (max-width: 560px) { .hero-title .line-2 { font-size: min(44px, calc((100vw - 48px) / 9.2)); } }
 @media (max-width: 760px) {
   .about-hero { padding-top: 16px; }
-  .about-hero-text { padding: 16px 0 24px; }
-  .about-hero-art { min-height: 340px; }
-  .about-hero-art .spiral { left: auto; right: -40px; top: 0; width: 340px; height: 337px; }
+  .about-hero-text { padding: 16px 0 56px; }
+  /* No big spiral under the homepage intro on phones (Paul's call); the nav logo draw carries the animation there. */
+  .about-hero-art { display: none; }
 }
 
 /* ---------- About: services ---------- */
