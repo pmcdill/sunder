@@ -1,19 +1,18 @@
-// Site editor: while a section's "Show the …" switch is off, hide that section's other fields.
-// Decap CMS has no built-in conditional fields, so this watches the editor and toggles them.
-// Works for any on/off field whose label starts with "Show the" (see admin/config.yml).
+// Site editor (Sveltia CMS): while a section's "show" switch is off, tuck away that section's other fields.
+// Sveltia's own `condition` option would hide them too, but it also deletes a hidden field's content on
+// save, so switching a section off and on again would lose Ky's text and photos. This only hides them.
+// Works for any boolean field named `show` inside an object field (see admin/config.yml).
 (function () {
   var style = document.createElement('style');
   style.textContent = '[data-section-off] { display: none !important; }';
   document.head.appendChild(style);
 
   function apply() {
-    var switches = document.querySelectorAll('button[role="switch"][id]');
-    for (var i = 0; i < switches.length; i++) {
-      var sw = switches[i];
-      var label = document.querySelector('label[for="' + CSS.escape(sw.id) + '"]');
-      if (!label || !/^Show the /.test(label.textContent.trim())) continue;
-      var field = label.closest('[class*="ControlContainer"]');
-      if (!field || !field.parentElement) continue;
+    var fields = document.querySelectorAll('section[data-key-path$=".show"]');
+    for (var i = 0; i < fields.length; i++) {
+      var field = fields[i];
+      var sw = field.querySelector('button[role="switch"]');
+      if (!sw || !field.parentElement) continue;
       var off = sw.getAttribute('aria-checked') === 'false';
       var siblings = field.parentElement.children;
       for (var j = 0; j < siblings.length; j++) {

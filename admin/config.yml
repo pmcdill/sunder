@@ -1,4 +1,4 @@
-# Decap CMS: Ky edits the homepage, Projects page, Contact page and business details at https://sundersunder.com/admin
+# Sveltia CMS (Decap-compatible): Ky edits the homepage, Projects page, Contact page and business details at https://sundersunder.com/admin
 # He signs in with GitHub (needs Write access to pmcdill/sunder). Saving commits to main,
 # and Vercel rebuilds the site (scripts/build.mjs renders content/*.json into the pages).
 backend:
@@ -14,11 +14,25 @@ backend:
 
 site_url: https://sundersunder.com
 display_url: https://sundersunder.com
-logo_url: /assets/apple-touch-icon.png
+app_title: Sunder site editor
+logo:
+  src: /assets/apple-touch-icon.png
 locale: en
 
 media_folder: assets/uploads
 public_folder: /assets/uploads
+# Photos are shrunk in the browser before they're saved to GitHub (WebP, at most 3000px, metadata
+# such as GPS removed), so the repo doesn't grow by 3-4 MB per phone photo. The site build makes the
+# smaller web copies from these (scripts/build.mjs).
+media_libraries:
+  default:
+    config:
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 3000
+          height: 3000
 
 collections:
   - name: pages
@@ -29,7 +43,6 @@ collections:
       - name: home
         label: "Homepage: top and What we do"
         file: content/home.json
-        description: The top of the homepage, the "What we do" list and the green "Let's talk" box at the bottom.
         fields:
           - name: hero
             label: Top of the page
@@ -67,7 +80,6 @@ collections:
       - name: about
         label: "Homepage: About Sunder (Meet Ky)"
         file: content/about.json
-        description: The "Meet Ky" section on the homepage.
         fields:
           - { name: eyebrow, label: Small label above the heading, widget: string, default: About Sunder }
           - { name: heading, label: Heading, widget: string, default: Meet Ky }
@@ -130,15 +142,24 @@ collections:
                 fields:
                   - { name: image, label: Photo, widget: image }
                   - { name: alt, label: Photo description, widget: string, required: false }
+          - name: gallery
+            label: Image gallery
+            widget: object
+            collapsed: false
+            hint: "A catch-all for any photos of your work, shown under the projects. Tap a photo on the site to see it full size."
+            fields:
+              - { name: show, label: Show the image gallery, widget: boolean, default: true, hint: "Turn off to hide the gallery. Your photos stay saved here." }
+              - { name: eyebrow, label: Small label above the heading, widget: string, required: false, default: Gallery }
+              - { name: title, label: Heading, widget: string, default: More of the work }
+              - { name: photos, label: Photos, widget: image, multiple: true, required: false, hint: "Pick or drop in as many photos as you like at once. Drag to reorder. The first 12 show right away; the rest behind a Show all button." }
           - { name: cta, label: Link text in the green box at the bottom, widget: string, default: Start yours, hint: "Goes to the Contact page. The arrow is added automatically." }
 
       - name: contact
         label: Contact page
         file: content/contact.json
-        description: Everything on the Contact page except the form itself (its fields connect to JobTread). Phone, email and license come from Business details.
         fields:
           - { name: title, label: Page title, widget: string, default: "Let’s talk.", hint: "The first word shows in orange." }
-          - { name: intro, label: Intro sentence, widget: text }
+          - { name: intro, label: Intro sentence, widget: text, hint: "The form isn't edited here (it's connected to JobTread). Phone, email and license come from Business details." }
           - { name: steps_eyebrow, label: Small label above the steps, widget: string, default: What happens next }
           - name: steps
             label: Steps
@@ -159,9 +180,8 @@ collections:
       - name: business
         label: Phone, email, service area and license
         file: content/business.json
-        description: Used everywhere these appear on the site - the top bar on phones, every page footer, the Contact page and the homepage.
         fields:
-          - { name: phone, label: Phone number, widget: string, hint: "As it should appear, e.g. 541-647-0077. Tapping it on a phone calls it." }
+          - { name: phone, label: Phone number, widget: string, hint: "As it should appear, e.g. 541-647-0077. Tapping it on a phone calls it. Everything on this page updates the whole site: the top bar on phones, every footer, the Contact page and the homepage." }
           - { name: email, label: Email address, widget: string, pattern: ['^[^@\s]+@[^@\s]+\.[^@\s]+$', "Enter an email address, like name@example.com"] }
           - { name: service_area, label: Service area, widget: string, hint: "Shown as 'Serving …', e.g. Central Oregon" }
           - { name: credentials, label: Licensed line, widget: string, default: "Licensed, bonded & insured" }

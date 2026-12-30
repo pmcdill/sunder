@@ -121,8 +121,10 @@
     show(0);
   }
 
+  // Photos the viewer pages through: carousel slides, or the image gallery's grid items
+  function itemsOf(g) { return $$('.gallery-slide, .grid-item', g); }
   function renderLightbox() {
-    var g = lbState.gallery, slides = $$('.gallery-slide', g), n = slides.length, k = lbState.index;
+    var g = lbState.gallery, slides = itemsOf(g), n = slides.length, k = lbState.index;
     $('.lb-title', lb).textContent = g.dataset.title || 'Project';
     $('.lb-counter', lb).textContent = 'Photo ' + (k + 1) + ' of ' + n;
     var photo = $('.lb-photo', lb);
@@ -154,9 +156,9 @@
     $('.lb-close', lb).focus();
   }
   function stepLightbox(d) {
-    var n = $$('.gallery-slide', lbState.gallery).length;
+    var n = itemsOf(lbState.gallery).length;
     lbState.index = (lbState.index + d + n) % n;
-    lbState.gallery._show(lbState.index);
+    if (lbState.gallery._show) lbState.gallery._show(lbState.index);
     renderLightbox();
   }
   function closeLightbox() {
@@ -176,6 +178,23 @@
     });
   }
   $$('.gallery').forEach(setupGallery);
+
+  /* ---------- Image gallery grid: tap a photo for the full-size viewer ---------- */
+  $$('.photo-grid').forEach(function (grid) {
+    $$('.grid-open', grid).forEach(function (btn, i) {
+      btn.addEventListener('click', function () { grid._index = i; openLightbox(grid); });
+    });
+    var more = $('.grid-more', grid.parentNode);
+    if (more) {
+      more.hidden = false;
+      more.addEventListener('click', function () {
+        grid.classList.add('is-all');
+        more.hidden = true;
+        var first = $('.grid-item[data-extra] .grid-open', grid);
+        if (first) first.focus();
+      });
+    }
+  });
 
   /* ---------- Contact form (JobTread) ----------
      JobTread's web-form.js handles submission. This only replaces the browser's

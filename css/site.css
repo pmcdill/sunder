@@ -163,6 +163,19 @@ a:hover { color: var(--orange-dark); }
 .quote-only .quote { margin-top: 0; }
 @media (max-width: 760px) { .quote::before, .quote::after { font-size: 150px; } .quote::before { top: -8px; left: -12px; } .quote::after { bottom: -96px; right: -12px; } .quote blockquote p { font-size: 22px; line-height: 32px; } }
 
+/* ---------- Image gallery (Projects): masonry of uncropped photos ---------- */
+.photo-gallery { display: flex; flex-direction: column; gap: 16px; padding-bottom: 120px; }
+.photo-gallery .h2 { font-size: 40px; margin-bottom: 24px; }
+.photo-grid { list-style: none; margin: 0; padding: 0; columns: 3 280px; column-gap: 16px; }
+.grid-item { break-inside: avoid; margin: 0 0 16px; }
+.grid-open { display: block; width: 100%; padding: 0; border: 0; border-radius: var(--radius-md); background: var(--tan-dark); overflow: hidden; cursor: zoom-in; }
+.grid-open img { display: block; width: 100%; height: auto; transition: transform .3s ease; }
+.grid-open:hover img { transform: scale(1.02); }
+.grid-open:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+html:not(.no-js) .photo-grid:not(.is-all) .grid-item[data-extra] { display: none; }
+.grid-more { align-self: center; }
+@media (max-width: 640px) { .photo-grid { columns: 2; column-gap: 10px; } .grid-item { margin-bottom: 10px; } .photo-gallery { padding-bottom: 72px; } .photo-gallery .h2 { font-size: 36px; } }
+
 /* ---------- Gallery (carousel) ---------- */
 .gallery { display: flex; flex-direction: column; gap: 12px; }
 .gallery-frame { aspect-ratio: 3 / 2; }
@@ -266,5 +279,7 @@ a:hover { color: var(--orange-dark); }
   .line, .form-done h3::before { animation: none; }
   .nav-ul, .btn, .nav-in, .nav-brand, .nav-mark, .nav-logo, .bg-mark { transition: none; }
   .sp-path, .sp-dot, .sp-fill { animation: none; }
+  .grid-open img { transition: none; }
+  .grid-open:hover img { transform: none; }
   .sp-fill { opacity: 1; }
 }

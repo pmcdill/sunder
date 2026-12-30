@@ -35,5 +35,11 @@
     "detail": "[Project, neighborhood]"
   },
   "projects": [],
-  "cta": "Start yours"
+  "cta": "Start yours",
+  "gallery": {
+    "show": true,
+    "eyebrow": "Gallery",
+    "title": "More of the work",
+    "photos": []
+  }
 }
