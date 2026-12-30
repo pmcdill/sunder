@@ -2,9 +2,9 @@
   "title": "The work.",
   "intro": "Your vision, come to life.",
   "featured": {
-    "show": true,
+    "show": false,
     "title": "General Gallery",
-    "description": "This section of the website is currently and ironically under construction. Stay tuned, and giggle at the funny cropping of images, if you'd like. ",
+    "description": "This section of the website is currently and ironically under construction. Stay tuned, and giggle at the funny cropping of images, if you'd like.",
     "photos": [
       {
         "image": "/assets/uploads/20241004_114314.jpg",
@@ -35,11 +35,17 @@
     "detail": "[Project, neighborhood]"
   },
   "projects": [],
-  "cta": "Start yours",
   "gallery": {
     "show": true,
     "eyebrow": "Gallery",
     "title": "More of the work",
-    "photos": []
-  }
+    "photos": [
+      "/assets/uploads/20241004_114314.jpg",
+      "/assets/uploads/20240719_090700.jpg",
+      "/assets/uploads/20260608_162652.jpg",
+      "/assets/uploads/20230629_203154.jpg",
+      "/assets/uploads/20230629_203013.jpg"
+    ]
+  },
+  "cta": "Start yours"
 }
